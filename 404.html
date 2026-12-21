@@ -1,578 +1,433 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- Critical SEO Guard: Keep 404 Router out of Google/Bing Index (Prevents Soft 404 & Duplicate Content) -->
   <meta name="robots" content="noindex, follow" />
-  <title>Explore Velqur — Page Moved or Not Found</title>
+  <link rel="canonical" href="https://tools.velqur.in/" />
+  <title>Redirecting to Velqur Tools Hub…</title>
+
+  <meta name="theme-color" content="#0B0D12" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://tools.velqur.in/logo.png?v=2" />
+
+  <!-- Synced Dual Theme Init (`hc_theme`) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('hc_theme');
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Instant 0ms Smart Route Mapper (Runs before paint for moved/typo tool URLs) -->
+  <script>
+    (function () {
+      var HUB_URL = 'https://tools.velqur.in/';
+      var ROUTE_MAP = {
+        // 3D Rubik's Cube Solver aliases (including old /speedcube!)
+        'speedcube': '/rubikqube',
+        'speed-cube': '/rubikqube',
+        'rubik': '/rubikqube',
+        'rubiks': '/rubikqube',
+        'rubix': '/rubikqube',
+        'rubic': '/rubikqube',
+        'rubicqube': '/rubikqube',
+        'rubikcube': '/rubikqube',
+        'cube': '/rubikqube',
+        'cube-solver': '/rubikqube',
+        '3d-cube': '/rubikqube',
+
+        // Compress PDF & Photo aliases (including old /compress-studio!)
+        'compress-studio': '/compress-pdf-photo',
+        'compress': '/compress-pdf-photo',
+        'compress-pdf': '/compress-pdf-photo',
+        'compress-photo': '/compress-pdf-photo',
+        'compress-image': '/compress-pdf-photo',
+        'pdf-compressor': '/compress-pdf-photo',
+        'photo-compressor': '/compress-pdf-photo',
+        'image-compressor': '/compress-pdf-photo',
+        'resizer': '/compress-pdf-photo',
+
+        // UPI & Branded QR Studio aliases
+        'qr': '/qr-studio',
+        'qr-code': '/qr-studio',
+        'qrstudio': '/qr-studio',
+        'upi': '/qr-studio',
+        'upi-qr': '/qr-studio',
+        'standee': '/qr-studio',
+
+        // Dev & Security Workbench aliases
+        'dev': '/dev-utils',
+        'devutils': '/dev-utils',
+        'password': '/dev-utils',
+        'jwt': '/dev-utils',
+        'json': '/dev-utils',
+        'hash': '/dev-utils',
+        'sha256': '/dev-utils',
+        'regex': '/dev-utils',
+        'base64': '/dev-utils',
+
+        // Terminal & SSH Center aliases
+        'ssh': '/ssh-tools',
+        'linux': '/ssh-tools',
+        'docker': '/ssh-tools',
+        'nginx': '/ssh-tools',
+        'pm2': '/ssh-tools',
+        'chmod': '/ssh-tools',
+        'terminal': '/ssh-tools',
+        'commands': '/ssh-tools',
+
+        // AI Prompt Lab aliases
+        'ai': '/ai-prompts',
+        'prompt': '/ai-prompts',
+        'prompts': '/ai-prompts',
+        'aiprompts': '/ai-prompts',
+        'midjourney': '/ai-prompts',
+        'reels': '/ai-prompts',
+
+        // Crypto Futures & Indian SIP / SWP aliases
+        'crypto': '/crypto-calculator',
+        'sip': '/crypto-calculator',
+        'swp': '/crypto-calculator',
+        'lumpsum': '/crypto-calculator',
+        'futures': '/crypto-calculator',
+        'btc': '/crypto-calculator',
+        'binance': '/crypto-calculator',
+        'calculator': '/crypto-calculator',
+
+        // Hub aliases
+        'tools': '/',
+        'hub': '/',
+        'all': '/',
+        'home': '/',
+        'index': '/'
+      };
+
+      var rawPath = (window.location.pathname || '/').toLowerCase().replace(/\/+$/, '').replace(/\.html?$/, '');
+      var parts = rawPath.split('/').filter(Boolean);
+      var slug = parts.length ? parts[parts.length - 1] : '';
+
+      if (slug && Object.prototype.hasOwnProperty.call(ROUTE_MAP, slug)) {
+        var target = ROUTE_MAP[slug];
+        var query = window.location.search || '';
+        var hash = window.location.hash || '';
+        var dest = (target === '/') ? HUB_URL : ('https://tools.velqur.in' + target + query + hash);
+        try {
+          window.location.replace(dest);
+        } catch (_) {
+          window.location.href = dest;
+        }
+      }
+    })();
+  </script>
+
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0f172a;
-      --surface-hover: #162038;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #6366f1;
+      --bg-page: #0B0D12;
+      --bg-card: rgba(24, 27, 37, 0.88);
+      --bg-tile: #131620;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-gold: rgba(239, 191, 4, 0.48);
+      --text: #FFFFFF;
+      --text-sub: #CBD5E1;
+      --text-muted: #94A3B8;
+      --gold: #F7D138;
+      --gold-btn: linear-gradient(125deg, #C99700 0%, #EFBF04 42%, #FFF2A6 75%, #D4AF37 100%);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    [data-theme="light"] {
+      --bg-page: #F9FAFC;
+      --bg-card: #FFFFFF;
+      --bg-tile: #F3F4F6;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-gold: rgba(212, 160, 0, 0.50);
+      --text: #09090B;
+      --text-sub: #334155;
+      --text-muted: #64748B;
+      --gold: #9A7200;
+      --gold-btn: linear-gradient(125deg, #D4A000 0%, #EFBF04 48%, #FFF2A6 80%, #D4AF37 100%);
     }
-
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at top center, rgba(56, 189, 248, 0.14), transparent 50%),
-        radial-gradient(circle at bottom right, rgba(99, 102, 241, 0.1), transparent 45%),
-        var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.55;
-      padding: 28px 16px 44px;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .topbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(ellipse 75% 48% at 50% 0%, rgba(239, 191, 4, 0.14), transparent 70%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 28px 64px -24px rgba(0, 0, 0, 0.72);
+      text-align: center;
+    }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.02em;
+      margin-bottom: 18px;
     }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #fff;
-      font-size: 16px;
-    }
-
-    .hq-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .hq-btn:hover {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.08);
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(24px, 4vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* Highlighted Match Banner */
-    .match-wrap {
-      display: none;
-      margin-bottom: 28px;
-    }
-
-    .match-wrap.active {
-      display: block;
-    }
-
-    .match-card {
-      position: relative;
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-tile);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 24px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.16));
-      border: 1.5px solid var(--accent);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 18px 45px rgba(56, 189, 248, 0.16);
+      justify-content: center;
+      overflow: hidden;
+      font-weight: 800;
+      color: var(--gold);
     }
-
-    .match-badge {
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+    .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 7px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
       font-weight: 700;
-      color: #052e16;
-      background: #4ade80;
-      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(239, 191, 4, 0.12);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 12px;
     }
-
-    .match-info {
-      flex: 1 1 320px;
-    }
-
-    .match-info h2 {
-      font-size: 22px;
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 3.6vw, 1.85rem);
       font-weight: 800;
-      margin-bottom: 6px;
+      letter-spacing: -0.02em;
     }
-
-    .match-info p {
-      color: #cbd5e1;
-      font-size: 14px;
+    p.sub {
+      margin: 0 auto 18px;
+      max-width: 520px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-sub);
     }
-
-    .match-url {
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--accent);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    .path-code {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      color: var(--gold);
+      word-break: break-all;
     }
-
-    .match-cta {
+    .progress-wrap {
+      width: 100%;
+      max-width: 340px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      margin: 0 auto 16px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 100%;
+      background: var(--gold-btn);
+      transform-origin: left center;
+      transition: transform 0.2s linear;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
+      gap: 7px;
+      padding: 11px 22px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
+      background: var(--gold-btn);
+      color: #09090B;
+      font-weight: 800;
+      font-size: 13.5px;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      white-space: nowrap;
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.3);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      border: 1px solid rgba(255, 243, 176, 0.72);
+      cursor: pointer;
     }
-
-    .match-cta:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-
-    .section-label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--text);
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      background: var(--surface-hover);
-      border-color: rgba(56, 189, 248, 0.5);
-    }
-
-    .card.is-highlighted {
-      border: 1.5px solid var(--accent);
-      background: linear-gradient(160deg, rgba(56, 189, 248, 0.12), var(--surface));
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.22);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-    }
-
-    .tag.app {
-      background: rgba(34, 197, 94, 0.14);
-      color: #4ade80;
-    }
-
-    .tag.here {
-      background: #4ade80;
-      color: #052e16;
-    }
-
-    .card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .card-link {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
+    .btn-secondary {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-    }
-
-    .footer {
-      margin-top: 34px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--bg-tile);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      font-weight: 600;
       font-size: 13px;
-      color: #64748b;
-    }
-
-    .footer a {
-      color: var(--muted);
+      cursor: pointer;
       text-decoration: none;
     }
-
-    .footer a:hover {
+    .btn-secondary:hover { border-color: var(--border-gold); color: var(--text); }
+    .tools-title {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .tool-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-tile);
+      border: 1px solid var(--border);
       color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: left;
+      transition: border-color 0.16s ease, transform 0.16s ease;
     }
-
-    @media (max-width: 600px) {
-      .match-card {
-        padding: 18px;
-      }
-      .match-cta {
-        width: 100%;
-      }
+    .tool-link:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-1px);
     }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .foot {
+      margin-top: 18px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .foot a { color: var(--gold); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <a class="brand" href="https://velqur.in/">
-        <span class="brand-mark">V</span>
-        <span>Velqur</span>
-      </a>
-      <a class="hq-btn" href="https://velqur.in/">← Back to Velqur HQ</a>
-    </header>
+  <main class="card">
+    <a href="https://tools.velqur.in/" class="brand">
+      <span class="brand-icon">
+        <img src="/logo.png" alt="Velqur Logo" onerror="this.remove();" />
+      </span>
+      <span style="font-size:18px;font-weight:800;letter-spacing:-0.02em;">Velqur Tools</span>
+    </a>
 
-    <section class="hero">
-      <div class="status-pill" id="status-pill">Velqur Ecosystem · Page Moved (404)</div>
-      <h1 id="hero-title">Looking for a Velqur Tool or App?</h1>
-      <p id="hero-desc">
-        Our apps and free web utilities now have dedicated subdomains for faster performance. Pick what you need below:
-      </p>
-    </section>
+    <div>
+      <span class="pill">Smart Redirect · 404 Router</span>
+    </div>
 
-    <!-- Highlighted card appears automatically when user hits a moved tool/app URL -->
-    <section class="match-wrap" id="match-wrap" aria-live="polite">
-      <div class="match-card">
-        <div class="match-info">
-          <div class="match-badge">✦ Direct Match — Moved to New Address</div>
-          <h2 id="match-title"></h2>
-          <p id="match-desc"></p>
-          <div class="match-url" id="match-url"></div>
-        </div>
-        <a class="match-cta" id="match-cta" href="https://velqur.in/">Open Now →</a>
-      </div>
-    </section>
+    <h1>Ye Page Move Ho Gaya Hai — Hub Par Bhej Rahe Hain</h1>
+    <p class="sub">
+      Aapne <span id="missingPath" class="path-code">/</span> open kiya jo ab active nahi hai.
+      <span id="countdownCopy">Aapko <strong id="secLeft">4</strong>s me main <strong>tools.velqur.in</strong> Hub par redirect kar rahe hain.</span>
+    </p>
 
-    <div class="section-label">All Velqur Apps &amp; Free Web Tools</div>
-    <main class="grid" id="cards-grid">
-      <a class="card" data-key="haalchaal" href="https://haalchaal.velqur.in/">
-        <div>
-          <div class="card-top">
-            <span class="tag app">Android App</span>
-            <span class="tag here" hidden>You Clicked This</span>
-          </div>
-          <h3>Haal Chaal — Private Messaging &amp; HD Calls</h3>
-          <p>Offline-first chats, thermal-cool 24fps WebRTC HD voice &amp; video calls, and contacts-only status with zero ad trackers.</p>
-        </div>
-        <span class="card-link">Open haalchaal.velqur.in ↗</span>
-      </a>
+    <div class="progress-wrap" aria-hidden="true">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
 
-      <a class="card" data-key="tools" href="https://tools.velqur.in/">
-        <div>
-          <div class="card-top">
-            <span class="tag">Tools Hub</span>
-            <span class="tag here" hidden>You Clicked This</span>
-          </div>
-          <h3>Velqur Free Web Tools Hub</h3>
-          <p>All 6 zero-server, 100% client-side browser utilities in one place — no login, no watermarks.</p>
-        </div>
-        <span class="card-link">Open tools.velqur.in ↗</span>
-      </a>
+    <div class="actions">
+      <a href="https://tools.velqur.in/" class="btn-primary">Open Tools Hub Now →</a>
+      <button id="pauseBtn" type="button" class="btn-secondary">Pause Redirect</button>
+    </div>
 
-      <a class="card" data-key="qr-studio" href="https://tools.velqur.in/qr-studio">
-        <div>
-          <div class="card-top">
-            <span class="tag">UPI + Logo</span>
-            <span class="tag here" hidden>You Clicked This</span>
-          </div>
-          <h3>Indian UPI &amp; Branded QR Studio</h3>
-          <p>Create branded UPI payment QRs with your shop logo, gradients, Wi-Fi/vCard QRs, HD PNG, SVG &amp; standees.</p>
-        </div>
-        <span class="card-link">Launch QR Studio →</span>
-      </a>
+    <p class="tools-title">Ya Seedha Koi Live Tool Kholein (All 7 Free Tools)</p>
+    <div class="tools-grid">
+      <a href="https://tools.velqur.in/compress-pdf-photo" class="tool-link"><span class="dot" style="background:#FB7185;"></span>Compress PDF &amp; Photo</a>
+      <a href="https://tools.velqur.in/qr-studio" class="tool-link"><span class="dot" style="background:#22D3EE;"></span>UPI &amp; Logo QR Studio</a>
+      <a href="https://tools.velqur.in/dev-utils" class="tool-link"><span class="dot" style="background:#818CF8;"></span>Dev Workbench (6-in-1)</a>
+      <a href="https://tools.velqur.in/ssh-tools" class="tool-link"><span class="dot" style="background:#34D399;"></span>260+ SSH Center</a>
+      <a href="https://tools.velqur.in/ai-prompts" class="tool-link"><span class="dot" style="background:#E879F9;"></span>AI Prompt Lab</a>
+      <a href="https://tools.velqur.in/crypto-calculator" class="tool-link"><span class="dot" style="background:#FBBF24;"></span>Crypto &amp; SIP / SWP</a>
+      <a href="https://tools.velqur.in/rubikqube" class="tool-link"><span class="dot" style="background:#60A5FA;"></span>3D Rubik's Cube Solver</a>
+      <a href="https://haalchaal.velqur.in/" class="tool-link"><span class="dot" style="background:#00E676;"></span>Haal Chaal App ↗</a>
+    </div>
 
-      <a class="card" data-key="dev-utils" href="https://tools.velqur.in/dev-utils">
-        <div>
-          <div class="card-top">
-            <span class="tag">6-in-1 Dev</span>
-            <span class="tag here" hidden>You Clicked This</span>
-          </div>
-          <h3>Dev &amp; Security Workbench</h3>
-          <p>CSPRNG Password &amp; UUID generator, JSON Beautifier, Offline JWT Decoder, SHA-256/512, Unix Epoch &amp; Regex Tester.</p>
-        </div>
-        <span class="card-link">Launch Dev Workbench →</span>
-      </a>
-
-      <a class="card" data-key="ssh-tools" href="https://tools.velqur.in/ssh-tools">
-        <div>
-          <div class="card-top">
-            <span class="tag">250+ Cmds</span>
-            <span class="tag here" hidden>You Clicked This</span>
-          </div>
-          <h3>Terminal &amp; SSH Center</h3>
-          <p>250+ Linux, SSH, Docker, K8s, Nginx &amp; PM2 commands plus Live SSH/Rsync Builder and Chmod Calculator.</p>
-        </div>
-        <span class="card-link">Launch SSH Center →</span>
-      </a>
-
-      <a class="card" data-key="ai-prompts" href="https://tools.velqur.in/ai-prompts">
-        <div>
-          <div class="card-top">
-            <span class="tag">6 Engines</span>
-            <span class="tag here" hidden>You Clicked This</span>
-          </div>
-          <h3>AI Prompt Dispenser &amp; Lab</h3>
-          <p>Structured prompt builder for ChatGPT, Gemini, Midjourney, Fliki, Code &amp; SEO with Hinglish/Hindi modes.</p>
-        </div>
-        <span class="card-link">Launch AI Prompt Lab →</span>
-      </a>
-
-      <a class="card" data-key="crypto-calculator" href="https://tools.velqur.in/crypto-calculator">
-        <div>
-          <div class="card-top">
-            <span class="tag">Live + SIP</span>
-            <span class="tag here" hidden>You Clicked This</span>
-          </div>
-          <h3>Crypto Futures &amp; SIP / SWP Calculator</h3>
-          <p>Live Binance 24h prices, leverage PnL &amp; liquidation math alongside Indian Step-Up SIP, Lumpsum &amp; SWP planner.</p>
-        </div>
-        <span class="card-link">Launch Calculator →</span>
-      </a>
-
-      <a class="card" data-key="speedcube" href="https://tools.velqur.in/speedcube">
-        <div>
-          <div class="card-top">
-            <span class="tag">Camera + 3D</span>
-            <span class="tag here" hidden>You Clicked This</span>
-          </div>
-          <h3>3D Rubik's Cube Solver</h3>
-          <p>3×3 camera color scanner, interactive WebGL cube, ~20-move Kociemba solver, CFOP demos &amp; WCA timer.</p>
-        </div>
-        <span class="card-link">Launch 3D Cube Solver →</span>
-      </a>
-    </main>
-
-    <footer class="footer">
-      <span>© 2026 Velqur · Independent Indian Software Studio</span>
-      <div>
-        <a href="https://velqur.in/">Home</a> ·
-        <a href="https://velqur.in/about.html">About</a> ·
-        <a href="https://velqur.in/privacy.html">Privacy</a>
-      </div>
-    </footer>
-  </div>
+    <p class="foot">
+      © 2026 <a href="https://velqur.in/">Velqur</a> · Support: <a href="mailto:customerservice@velqur.in">customerservice@velqur.in</a>
+    </p>
+  </main>
 
   <script>
     (function () {
-      var rawPath = window.location.pathname || "/";
-      if (rawPath.charAt(0) !== "/") return;
-      var normalized = rawPath.toLowerCase().replace(/\/+$/, "").replace(/\.html$/, "") || "/";
+      var HUB_URL = 'https://tools.velqur.in/';
+      var pathEl = document.getElementById('missingPath');
+      var secEl = document.getElementById('secLeft');
+      var barEl = document.getElementById('progressBar');
+      var copyEl = document.getElementById('countdownCopy');
+      var pauseBtn = document.getElementById('pauseBtn');
 
-      var catalog = {
-        "haalchaal": {
-          title: "Haal Chaal — Private Messaging & HD Calls",
-          desc: "Haal Chaal has moved to its dedicated portal for faster APK downloads and updates.",
-          url: "https://haalchaal.velqur.in/"
-        },
-        "tools": {
-          title: "Velqur Free Web Tools Hub",
-          desc: "All Velqur browser utilities now live on our dedicated Tools Hub subdomain.",
-          url: "https://tools.velqur.in/"
-        },
-        "qr-studio": {
-          title: "Indian UPI & Branded QR Studio",
-          desc: "This tool has moved to tools.velqur.in — click below to open it right away.",
-          url: "https://tools.velqur.in/qr-studio"
-        },
-        "dev-utils": {
-          title: "Dev & Security Workbench",
-          desc: "This tool has moved to tools.velqur.in — click below to open it right away.",
-          url: "https://tools.velqur.in/dev-utils"
-        },
-        "ssh-tools": {
-          title: "Terminal & SSH Center",
-          desc: "This tool has moved to tools.velqur.in — click below to open it right away.",
-          url: "https://tools.velqur.in/ssh-tools"
-        },
-        "ai-prompts": {
-          title: "AI Prompt Dispenser & Lab",
-          desc: "This tool has moved to tools.velqur.in — click below to open it right away.",
-          url: "https://tools.velqur.in/ai-prompts"
-        },
-        "crypto-calculator": {
-          title: "Crypto Futures & SIP / SWP Calculator",
-          desc: "This tool has moved to tools.velqur.in — click below to open it right away.",
-          url: "https://tools.velqur.in/crypto-calculator"
-        },
-        "speedcube": {
-          title: "3D Rubik's Cube Solver",
-          desc: "This tool has moved to tools.velqur.in — click below to open it right away.",
-          url: "https://tools.velqur.in/speedcube"
-        }
-      };
-
-      var routeAliases = [
-        { match: "/qr-studio", key: "qr-studio" },
-        { match: "/qr", key: "qr-studio" },
-        { match: "/dev-utils", key: "dev-utils" },
-        { match: "/ssh-tools", key: "ssh-tools" },
-        { match: "/ssh", key: "ssh-tools" },
-        { match: "/ai-prompts", key: "ai-prompts" },
-        { match: "/prompts", key: "ai-prompts" },
-        { match: "/crypto-calculator", key: "crypto-calculator" },
-        { match: "/crypto", key: "crypto-calculator" },
-        { match: "/sip", key: "crypto-calculator" },
-        { match: "/speedcube", key: "speedcube" },
-        { match: "/cube", key: "speedcube" },
-        { match: "/tools", key: "tools" },
-        { match: "/haalchaal", key: "haalchaal" },
-        { match: "/haal-chaal", key: "haalchaal" },
-        { match: "/app", key: "haalchaal" },
-        { match: "/apk", key: "haalchaal" },
-        { match: "/download", key: "haalchaal" }
-      ];
-
-      var matchedKey = null;
-      for (var i = 0; i < routeAliases.length; i++) {
-        var alias = routeAliases[i].match;
-        if (normalized === alias || normalized.indexOf(alias + "/") === 0) {
-          matchedKey = routeAliases[i].key;
-          break;
-        }
+      if (pathEl) {
+        pathEl.textContent = (window.location.pathname || '/') + (window.location.search || '');
       }
 
-      if (matchedKey && catalog[matchedKey]) {
-        var item = catalog[matchedKey];
-        document.getElementById("status-pill").textContent = "Page Moved · New Direct Link Ready";
-        document.getElementById("hero-title").textContent = item.title + " Has Moved";
-        document.getElementById("hero-desc").textContent = "You're in the right place — open the updated link below or explore all other Velqur apps and free tools.";
-        document.getElementById("match-title").textContent = item.title;
-        document.getElementById("match-desc").textContent = item.desc;
-        document.getElementById("match-url").textContent = item.url;
-        document.getElementById("match-cta").href = item.url;
-        document.getElementById("match-cta").textContent = "Open " + item.title.split("—")[0].trim() + " →";
-        document.getElementById("match-wrap").classList.add("active");
+      var totalMs = 4000;
+      var elapsed = 0;
+      var paused = false;
 
-        var grid = document.getElementById("cards-grid");
-        var card = grid.querySelector('[data-key="' + matchedKey + '"]');
-        if (card) {
-          card.classList.add("is-highlighted");
-          var badge = card.querySelector(".tag.here");
-          if (badge) badge.hidden = false;
-          grid.insertBefore(card, grid.firstChild);
+      var timer = window.setInterval(function () {
+        if (paused) return;
+        elapsed += 100;
+        var remain = Math.max(0, totalMs - elapsed);
+        if (barEl) barEl.style.transform = 'scaleX(' + (remain / totalMs).toFixed(3) + ')';
+        if (secEl) secEl.textContent = String(Math.ceil(remain / 1000));
+        if (remain <= 0) {
+          window.clearInterval(timer);
+          window.location.replace(HUB_URL);
         }
+      }, 100);
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', function () {
+          paused = !paused;
+          pauseBtn.textContent = paused ? 'Resume Redirect' : 'Pause Redirect';
+          if (copyEl && paused) {
+            copyEl.innerHTML = 'Auto-redirect paused — neeche kisi bhi tool par tap karein.';
+          } else if (copyEl && !paused) {
+            copyEl.innerHTML = 'Aapko <strong id="secLeft">' + Math.ceil((totalMs - elapsed) / 1000) + '</strong>s me main <strong>tools.velqur.in</strong> Hub par redirect kar rahe hain.';
+            secEl = document.getElementById('secLeft');
+          }
+        });
       }
     })();
   </script>
 </body>
 </html>
-```
