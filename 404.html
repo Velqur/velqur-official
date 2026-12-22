@@ -30,7 +30,7 @@
     (function () {
       var HUB_URL = 'https://tools.velqur.in/';
       var ROUTE_MAP = {
-        // 3D Rubik's Cube Solver aliases (including old /speedcube!)
+        // 3D Rubik's Cube Solver aliases (including old /speedcube)
         'speedcube': '/rubikqube',
         'speed-cube': '/rubikqube',
         'rubik': '/rubikqube',
@@ -43,7 +43,7 @@
         'cube-solver': '/rubikqube',
         '3d-cube': '/rubikqube',
 
-        // Compress PDF & Photo aliases (including old /compress-studio!)
+        // Compress PDF & Photo aliases (including old /compress-studio)
         'compress-studio': '/compress-pdf-photo',
         'compress': '/compress-pdf-photo',
         'compress-pdf': '/compress-pdf-photo',
@@ -110,11 +110,15 @@
       };
 
       var rawPath = (window.location.pathname || '/').toLowerCase().replace(/\/+$/, '').replace(/\.html?$/, '');
+      var currentNorm = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
       var parts = rawPath.split('/').filter(Boolean);
       var slug = parts.length ? parts[parts.length - 1] : '';
 
       if (slug && Object.prototype.hasOwnProperty.call(ROUTE_MAP, slug)) {
         var target = ROUTE_MAP[slug];
+        var targetNorm = (target || '/').replace(/\/+$/, '') || '/';
+        // Loop guard: never redirect a URL back onto itself
+        if (currentNorm === targetNorm) return;
         var query = window.location.search || '';
         var hash = window.location.hash || '';
         var dest = (target === '/') ? HUB_URL : ('https://tools.velqur.in' + target + query + hash);
@@ -402,8 +406,9 @@
       var totalMs = 4000;
       var elapsed = 0;
       var paused = false;
+      var isRootPath = ((window.location.pathname || '/').replace(/\/+$/, '') === '');
 
-      var timer = window.setInterval(function () {
+      var timer = isRootPath ? null : window.setInterval(function () {
         if (paused) return;
         elapsed += 100;
         var remain = Math.max(0, totalMs - elapsed);
