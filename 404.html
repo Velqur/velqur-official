@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-  <!-- Critical SEO Guard: Keep 404 Router out of Google/Bing Index (Prevents Soft 404 & Duplicate Content) -->
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://tools.velqur.in/" />
   <title>Redirecting to Velqur Tools Hub…</title>
@@ -13,7 +12,6 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="96x96" href="https://tools.velqur.in/logo.png?v=2" />
 
-  <!-- Synced Dual Theme Init (`hc_theme`) -->
   <script>
     (function () {
       try {
@@ -25,12 +23,10 @@
     })();
   </script>
 
-  <!-- Instant 0ms Smart Route Mapper (Runs before paint for moved/typo tool URLs) -->
   <script>
     (function () {
       var HUB_URL = 'https://tools.velqur.in/';
       var ROUTE_MAP = {
-        // 3D Rubik's Cube Solver aliases (including old /speedcube)
         'speedcube': '/rubikqube',
         'speed-cube': '/rubikqube',
         'rubik': '/rubikqube',
@@ -43,7 +39,6 @@
         'cube-solver': '/rubikqube',
         '3d-cube': '/rubikqube',
 
-        // Compress PDF & Photo aliases (including old /compress-studio)
         'compress-studio': '/compress-pdf-photo',
         'compress': '/compress-pdf-photo',
         'compress-pdf': '/compress-pdf-photo',
@@ -54,7 +49,20 @@
         'image-compressor': '/compress-pdf-photo',
         'resizer': '/compress-pdf-photo',
 
-        // UPI & Branded QR Studio aliases
+        'pdf': '/pdf-tools',
+        'pdftools': '/pdf-tools',
+        'jpg-to-pdf': '/pdf-tools',
+        'png-to-pdf': '/pdf-tools',
+        'photo-to-pdf': '/pdf-tools',
+        'image-to-pdf': '/pdf-tools',
+        'merge-pdf': '/pdf-tools',
+        'combine-pdf': '/pdf-tools',
+        'split-pdf': '/pdf-tools',
+        'pdf-to-jpg': '/pdf-tools',
+        'pdf-to-png': '/pdf-tools',
+        'rotate-pdf': '/pdf-tools',
+        'watermark-pdf': '/pdf-tools',
+
         'qr': '/qr-studio',
         'qr-code': '/qr-studio',
         'qrstudio': '/qr-studio',
@@ -62,7 +70,25 @@
         'upi-qr': '/qr-studio',
         'standee': '/qr-studio',
 
-        // Dev & Security Workbench aliases
+        'logo': '/logo-maker',
+        'logos': '/logo-maker',
+        'logomaker': '/logo-maker',
+        'icon': '/logo-maker',
+        'icon-maker': '/logo-maker',
+        'iconmaker': '/logo-maker',
+        'favicon-maker': '/logo-maker',
+        'favicon-generator': '/logo-maker',
+        'monogram': '/logo-maker',
+
+        'downloader': '/link-downloader',
+        'video-downloader': '/link-downloader',
+        'audio-downloader': '/link-downloader',
+        'media-downloader': '/link-downloader',
+        'media-studio': '/link-downloader',
+        'video-to-audio': '/link-downloader',
+        'audio-extractor': '/link-downloader',
+        'linkdownloader': '/link-downloader',
+
         'dev': '/dev-utils',
         'devutils': '/dev-utils',
         'password': '/dev-utils',
@@ -73,7 +99,6 @@
         'regex': '/dev-utils',
         'base64': '/dev-utils',
 
-        // Terminal & SSH Center aliases
         'ssh': '/ssh-tools',
         'linux': '/ssh-tools',
         'docker': '/ssh-tools',
@@ -83,7 +108,6 @@
         'terminal': '/ssh-tools',
         'commands': '/ssh-tools',
 
-        // AI Prompt Lab aliases
         'ai': '/ai-prompts',
         'prompt': '/ai-prompts',
         'prompts': '/ai-prompts',
@@ -91,7 +115,6 @@
         'midjourney': '/ai-prompts',
         'reels': '/ai-prompts',
 
-        // Crypto Futures & Indian SIP / SWP aliases
         'crypto': '/crypto-calculator',
         'sip': '/crypto-calculator',
         'swp': '/crypto-calculator',
@@ -101,7 +124,6 @@
         'binance': '/crypto-calculator',
         'calculator': '/crypto-calculator',
 
-        // Hub aliases
         'tools': '/',
         'hub': '/',
         'all': '/',
@@ -117,7 +139,6 @@
       if (slug && Object.prototype.hasOwnProperty.call(ROUTE_MAP, slug)) {
         var target = ROUTE_MAP[slug];
         var targetNorm = (target || '/').replace(/\/+$/, '') || '/';
-        // Loop guard: never redirect a URL back onto itself
         if (currentNorm === targetNorm) return;
         var query = window.location.search || '';
         var hash = window.location.hash || '';
@@ -201,12 +222,7 @@
       font-weight: 800;
       color: var(--gold);
     }
-    .brand-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 4px;
-    }
+    .brand-icon img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
     .pill {
       display: inline-flex;
       align-items: center;
@@ -223,140 +239,50 @@
       border: 1px solid var(--border-gold);
       margin-bottom: 12px;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.35rem, 3.6vw, 1.85rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    p.sub {
-      margin: 0 auto 18px;
-      max-width: 520px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--text-sub);
-    }
-    .path-code {
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      font-size: 12px;
-      color: var(--gold);
-      word-break: break-all;
-    }
-    .progress-wrap {
-      width: 100%;
-      max-width: 340px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.22);
-      overflow: hidden;
-      margin: 0 auto 16px;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 100%;
-      background: var(--gold-btn);
-      transform-origin: left center;
-      transition: transform 0.2s linear;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.35rem, 3.6vw, 1.85rem); font-weight: 800; letter-spacing: -0.02em; }
+    p.sub { margin: 0 auto 18px; max-width: 520px; font-size: 13.5px; line-height: 1.55; color: var(--text-sub); }
+    .path-code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: var(--gold); word-break: break-all; }
+    .progress-wrap { width: 100%; max-width: 340px; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; margin: 0 auto 16px; }
+    .progress-bar { height: 100%; width: 100%; background: var(--gold-btn); transform-origin: left center; transition: transform 0.2s linear; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 22px; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 11px 22px;
-      border-radius: 12px;
-      background: var(--gold-btn);
-      color: #09090B;
-      font-weight: 800;
-      font-size: 13.5px;
-      text-decoration: none;
-      border: 1px solid rgba(255, 243, 176, 0.72);
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 22px; border-radius: 12px; background: var(--gold-btn); color: #09090B;
+      font-weight: 800; font-size: 13.5px; text-decoration: none;
+      border: 1px solid rgba(255, 243, 176, 0.72); cursor: pointer;
     }
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 16px;
-      border-radius: 12px;
-      background: var(--bg-tile);
-      color: var(--text-sub);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 16px; border-radius: 12px; background: var(--bg-tile); color: var(--text-sub);
+      border: 1px solid var(--border); font-weight: 600; font-size: 13px; cursor: pointer; text-decoration: none;
     }
     .btn-secondary:hover { border-color: var(--border-gold); color: var(--text); }
     .tools-title {
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      margin: 0 0 12px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted);
+      margin: 0 0 12px; padding-top: 18px; border-top: 1px solid var(--border);
     }
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-    }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
     .tool-link {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--bg-tile);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-align: left;
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px;
+      background: var(--bg-tile); border: 1px solid var(--border); color: var(--text);
+      text-decoration: none; font-size: 12.5px; font-weight: 700; text-align: left;
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
-    .tool-link:hover {
-      border-color: var(--border-gold);
-      transform: translateY(-1px);
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .foot {
-      margin-top: 18px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
+    .tool-link:hover { border-color: var(--border-gold); transform: translateY(-1px); }
+    .dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+    .foot { margin-top: 18px; font-size: 11.5px; color: var(--text-muted); }
     .foot a { color: var(--gold); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
   <main class="card">
     <a href="https://tools.velqur.in/" class="brand">
-      <span class="brand-icon">
-        <img src="/logo.png" alt="Velqur Logo" onerror="this.remove();" />
-      </span>
+      <span class="brand-icon"><img src="/logo.png" alt="Velqur Logo" onerror="this.remove();" /></span>
       <span style="font-size:18px;font-weight:800;letter-spacing:-0.02em;">Velqur Tools</span>
     </a>
 
-    <div>
-      <span class="pill">Smart Redirect · 404 Router</span>
-    </div>
+    <div><span class="pill">Smart Redirect · 404 Router</span></div>
 
     <h1>Ye Page Move Ho Gaya Hai — Hub Par Bhej Rahe Hain</h1>
     <p class="sub">
@@ -364,30 +290,26 @@
       <span id="countdownCopy">Aapko <strong id="secLeft">4</strong>s me main <strong>tools.velqur.in</strong> Hub par redirect kar rahe hain.</span>
     </p>
 
-    <div class="progress-wrap" aria-hidden="true">
-      <div id="progressBar" class="progress-bar"></div>
-    </div>
+    <div class="progress-wrap" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
 
     <div class="actions">
       <a href="https://tools.velqur.in/" class="btn-primary">Open Tools Hub Now →</a>
-      <button id="pauseBtn" type="button" class="btn-secondary">Pause Redirect</button>
-    </div>
-
-    <p class="tools-title">Ya Seedha Koi Live Tool Kholein (All 7 Free Tools)</p>
+    <p class="tools-title">Ya Seedha Koi Live Tool Kholein (All 10 Free Tools)</p>
     <div class="tools-grid">
+      <a href="https://tools.velqur.in/pdf-tools" class="tool-link"><span class="dot" style="background:#2DD4BF;"></span>Free PDF Tools (6-in-1)</a>
+      <a href="https://tools.velqur.in/compress-pdf-photo" class="tool-link"><span class="dot" style="background:#FB7185;"></span>Compress PDF &amp; Photo</a>
+      <a href="https://tools.velqur.in/link-downloader" class="tool-link"><span class="dot" style="background:#FB923C;"></span>Link Downloader &amp; Audio</a>
       <a href="https://tools.velqur.in/compress-pdf-photo" class="tool-link"><span class="dot" style="background:#FB7185;"></span>Compress PDF &amp; Photo</a>
       <a href="https://tools.velqur.in/qr-studio" class="tool-link"><span class="dot" style="background:#22D3EE;"></span>UPI &amp; Logo QR Studio</a>
+      <a href="https://tools.velqur.in/logo-maker" class="tool-link"><span class="dot" style="background:#A78BFA;"></span>Free Logo &amp; Icon Maker</a>
       <a href="https://tools.velqur.in/dev-utils" class="tool-link"><span class="dot" style="background:#818CF8;"></span>Dev Workbench (6-in-1)</a>
       <a href="https://tools.velqur.in/ssh-tools" class="tool-link"><span class="dot" style="background:#34D399;"></span>260+ SSH Center</a>
       <a href="https://tools.velqur.in/ai-prompts" class="tool-link"><span class="dot" style="background:#E879F9;"></span>AI Prompt Lab</a>
       <a href="https://tools.velqur.in/crypto-calculator" class="tool-link"><span class="dot" style="background:#FBBF24;"></span>Crypto &amp; SIP / SWP</a>
       <a href="https://tools.velqur.in/rubikqube" class="tool-link"><span class="dot" style="background:#60A5FA;"></span>3D Rubik's Cube Solver</a>
-      <a href="https://haalchaal.velqur.in/" class="tool-link"><span class="dot" style="background:#00E676;"></span>Haal Chaal App ↗</a>
     </div>
 
-    <p class="foot">
-      © 2026 <a href="https://velqur.in/">Velqur</a> · Support: <a href="mailto:customerservice@velqur.in">customerservice@velqur.in</a>
-    </p>
+    <p class="foot">© 2026 <a href="https://velqur.in/">Velqur</a> · Support: <a href="mailto:customerservice@velqur.in">customerservice@velqur.in</a></p>
   </main>
 
   <script>
@@ -399,13 +321,9 @@
       var copyEl = document.getElementById('countdownCopy');
       var pauseBtn = document.getElementById('pauseBtn');
 
-      if (pathEl) {
-        pathEl.textContent = (window.location.pathname || '/') + (window.location.search || '');
-      }
+      if (pathEl) pathEl.textContent = (window.location.pathname || '/') + (window.location.search || '');
 
-      var totalMs = 4000;
-      var elapsed = 0;
-      var paused = false;
+      var totalMs = 4000, elapsed = 0, paused = false;
       var isRootPath = ((window.location.pathname || '/').replace(/\/+$/, '') === '');
 
       var timer = isRootPath ? null : window.setInterval(function () {
@@ -414,10 +332,7 @@
         var remain = Math.max(0, totalMs - elapsed);
         if (barEl) barEl.style.transform = 'scaleX(' + (remain / totalMs).toFixed(3) + ')';
         if (secEl) secEl.textContent = String(Math.ceil(remain / 1000));
-        if (remain <= 0) {
-          window.clearInterval(timer);
-          window.location.replace(HUB_URL);
-        }
+        if (remain <= 0) { window.clearInterval(timer); window.location.replace(HUB_URL); }
       }, 100);
 
       if (pauseBtn) {
