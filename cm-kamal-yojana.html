@@ -51,7 +51,7 @@
     content="UP CM Kamal Yojana 2026 की 6-पॉइंट पात्रता जांच, डॉक्यूमेंट चेकलिस्ट, 0% ब्याज लोन बचत कैलकुलेटर और सीधा आधिकारिक पोर्टल लिंक (cmkamal.up.gov.in)।"
   />
   <meta property="og:image" content="https://velqur.in/logo.png?v=2" />
-  <meta property="og:image:alt" content="CM Kamal Yojana UP 2026 Information Guide by Velqur" />
+  <meta property="og:image:alt" content="CM Kamal Yojana UP 2026 Citizen Guide by Velqur" />
 
   <!-- Twitter / X Rich Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -92,7 +92,7 @@
           "url": "https://velqur.in/",
           "logo": { "@type": "ImageObject", "url": "https://velqur.in/logo.png?v=2" }
         },
-        "description": "Independent Hindi & English citizen information guide for Uttar Pradesh Chief Minister Karmasheel Atmanirbhar Mahila Labh Yojana (CM KAMAL Yojana) with eligibility checker, document checklist, 0% loan calculator & direct link to cmkamal.up.gov.in."
+        "description": "Independent Hindi & English citizen information guide for Uttar Pradesh Chief Minister Karmasheel Atmanirbhar Mahila Labh Yojana (CM KAMAL Yojana) with 6-point eligibility checker, document checklist, 0% loan savings calculator & direct link to cmkamal.up.gov.in."
       },
       {
         "@type": "HowTo",
@@ -172,12 +172,14 @@
   }
   </script>
 
-  <!-- Instant Crawler & Reading Theme Init -->
+  <!-- Instant Crawler & Reading Theme Init (Light Saffron Default, Optional Eye-Comfort Dark) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('cm_kamal_theme');
-        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        var isDark = saved === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', isDark);
       } catch (_) {}
       if (/bot|crawler|spider|lighthouse|pagespeed|google|bing|yandex|duckduck/i.test(navigator.userAgent || '') || navigator.webdriver) {
         document.documentElement.classList.add('is-crawler');
@@ -185,17 +187,17 @@
     })();
   </script>
 
-  <!-- Non-Blocking Google Fonts (Fast Mobile FCP — Zero Render Blocking!) -->
+  <!-- Non-Blocking Google Fonts (Zero Render Blocking -> Fast Mobile PageSpeed!) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet"
     media="print"
     onload="this.media='all'"
   />
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   </noscript>
 
   <!-- Tailwind CSS -->
@@ -207,12 +209,14 @@
         extend: {
           fontFamily: {
             sans: ['"Noto Sans Devanagari"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           },
           colors: {
             bhagwaDark: '#7C2D12',
             bhagwaDeep: '#9A3412',
             bhagwa: '#EA580C',
             bhagwaBright: '#FF6F00',
+            bhagwaGold: '#F59E0B',
             bhagwaCream: '#FFF9F2',
             indiaGreen: '#138808',
           },
@@ -223,37 +227,41 @@
 
   <style>
     /* =========================================================================
-       WARM UP SAFFRON / IVORY CITIZEN INFORMATION DESIGN SYSTEM
-       + Optional Eye-Comfort Dark Reading Mode & Accessible Font Scaling
+       FULL-SCREEN ROYAL UP SAFFRON & WARM IVORY DESIGN SYSTEM (`max-w-[1720px]`)
+       + Eye-Comfort Obsidian Saffron Dark Mode + Zero External Heavy Assets
        ========================================================================= */
     :root {
       --bg-page: #FFF9F2;
       --bg-card: #FFFFFF;
-      --bg-soft: #FFF4E8;
-      --bg-nav: rgba(255, 255, 255, 0.96);
-      --border-card: #F3D4B8;
-      --border-soft: #FDE4CC;
-      --text-main: #29160A;
-      --text-sub: #573A28;
-      --text-muted: #785A46;
+      --bg-soft: #FFF3E5;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --border-card: rgba(194, 65, 12, 0.18);
+      --border-soft: rgba(234, 88, 12, 0.14);
+      --border-strong: rgba(234, 88, 12, 0.36);
+      --text-main: #241208;
+      --text-sub: #543725;
+      --text-muted: #7A5A45;
       --heading-brand: #7C2D12;
       --accent: #EA580C;
-      --shadow-card: 0 8px 24px -10px rgba(154, 52, 18, 0.12);
+      --grid-line: rgba(194, 65, 12, 0.045);
+      --shadow-card: 0 14px 36px -18px rgba(124, 45, 18, 0.16);
     }
 
     [data-theme="dark"] {
-      --bg-page: #110B07;
-      --bg-card: #1B120C;
-      --bg-soft: #261911;
-      --bg-nav: rgba(17, 11, 7, 0.94);
+      --bg-page: #100A06;
+      --bg-card: #1A110B;
+      --bg-soft: #24170F;
+      --bg-nav: rgba(16, 10, 6, 0.92);
       --border-card: rgba(251, 146, 60, 0.24);
       --border-soft: rgba(251, 146, 60, 0.14);
+      --border-strong: rgba(251, 146, 60, 0.48);
       --text-main: #FFF7ED;
       --text-sub: #FED7AA;
-      --text-muted: #D6B49A;
+      --text-muted: #D4B299;
       --heading-brand: #FDBA74;
       --accent: #FB923C;
-      --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.72);
+      --grid-line: rgba(251, 146, 60, 0.045);
+      --shadow-card: 0 22px 48px -20px rgba(0, 0, 0, 0.80);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -266,6 +274,20 @@
       font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
       transition: background-color 0.22s ease, color 0.22s ease;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Full-Screen Architectural Saffron Pattern */
+    .saffron-grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 95% 65% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 95% 65% at 50% 0%, #000 35%, transparent 100%);
     }
 
     #scrollProgress {
@@ -288,7 +310,7 @@
     .portal-card {
       background: var(--bg-card);
       border: 1px solid var(--border-card);
-      border-radius: 18px;
+      border-radius: 22px;
       box-shadow: var(--shadow-card);
     }
 
@@ -297,34 +319,45 @@
       border: 1px solid var(--border-soft);
     }
 
+    /* Royal UP Saffron Hero Gradient with Subtle Lotus Geometry */
     .bhagwa-hero-bg {
       background:
-        radial-gradient(circle at 12% 18%, rgba(254, 215, 170, 0.20) 0%, transparent 45%),
-        radial-gradient(circle at 88% 82%, rgba(251, 146, 60, 0.22) 0%, transparent 45%),
-        linear-gradient(135deg, #7C2D12 0%, #B45309 48%, #EA580C 100%);
+        radial-gradient(ellipse 65% 55% at 10% 15%, rgba(253, 224, 71, 0.22) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 55% at 90% 85%, rgba(251, 146, 60, 0.28) 0%, transparent 55%),
+        linear-gradient(135deg, #631E08 0%, #9A3412 42%, #EA580C 100%);
+    }
+
+    /* Golden-Saffron Portrait Frame for Dignitaries Strip */
+    .leader-avatar-ring {
+      background: linear-gradient(135deg, #FDE047 0%, #FF6F00 50%, #FFFFFF 100%);
+      padding: 2.5px;
+      border-radius: 9999px;
+      box-shadow: 0 8px 20px -4px rgba(67, 20, 7, 0.45);
     }
 
     .btn-official-redirect {
-      background: linear-gradient(135deg, #138808 0%, #0C6B05 100%);
+      background: linear-gradient(135deg, #16A34A 0%, #138808 55%, #0C6B05 100%);
       color: #FFFFFF;
       font-weight: 800;
-      border-radius: 13px;
-      box-shadow: 0 10px 24px -6px rgba(19, 136, 8, 0.48);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 26px -8px rgba(19, 136, 8, 0.52);
       transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
       cursor: pointer;
     }
     .btn-official-redirect:hover {
       transform: translateY(-1.5px);
       filter: brightness(1.06);
-      box-shadow: 0 14px 28px -6px rgba(19, 136, 8, 0.58);
+      box-shadow: 0 16px 32px -8px rgba(19, 136, 8, 0.62);
     }
 
     .btn-bhagwa {
-      background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%);
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 52%, #C2410C 100%);
       color: #FFFFFF;
       font-weight: 700;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px -6px rgba(234, 88, 12, 0.44);
+      border-radius: 13px;
+      border: 1px solid rgba(255, 237, 213, 0.30);
+      box-shadow: 0 10px 22px -8px rgba(234, 88, 12, 0.48);
       transition: transform 0.18s ease, filter 0.18s ease;
       cursor: pointer;
     }
@@ -334,7 +367,7 @@
       background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
       color: #FFFFFF;
       font-weight: 700;
-      border-radius: 12px;
+      border-radius: 13px;
       transition: transform 0.18s ease, filter 0.18s ease;
       cursor: pointer;
     }
@@ -349,7 +382,52 @@
     }
     @keyframes livePulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 0.42; transform: scale(0.85); }
+    }
+
+    /* Inline 3-Stage Animated Velqur Adaptive V Brand Badge */
+    .vq-mark .vq-l { fill: #0F172A; }
+    .vq-mark .vq-r { fill: #334155; }
+    .vq-mark .vq-sl { stroke: #090D16; }
+    .vq-mark .vq-sr { stroke: #475569; }
+    .vq-mark .vq-c { fill: #FFFFFF; }
+    [data-theme="dark"] .vq-mark .vq-l { fill: #F8FAFC; }
+    [data-theme="dark"] .vq-mark .vq-r { fill: #94A3B8; }
+    [data-theme="dark"] .vq-mark .vq-sl { stroke: #FFFFFF; }
+    [data-theme="dark"] .vq-mark .vq-sr { stroke: #94A3B8; }
+    [data-theme="dark"] .vq-mark .vq-c { fill: #0B1120; }
+    .vq-stroke {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: vqDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards, vqStrokeFade 0.45s ease-out 0.8s forwards;
+    }
+    .vq-fill { opacity: 0; animation: vqFadeIn 0.55s ease-out 0.35s forwards; }
+    .vq-core {
+      opacity: 0;
+      transform-origin: 64px 86.5px;
+      animation: vqPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.72s forwards, vqPulse 3.6s ease-in-out 1.35s infinite;
+    }
+    @keyframes vqDraw { to { stroke-dashoffset: 0; } }
+    @keyframes vqStrokeFade { to { stroke-opacity: 0; } }
+    @keyframes vqFadeIn { to { opacity: 1; } }
+    @keyframes vqPop { 0% { opacity: 0; transform: scale(0.25); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes vqPulse { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.18); opacity: 1; } }
+
+    .biz-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-card);
+      background: var(--bg-soft);
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .biz-chip.active {
+      background: linear-gradient(135deg, #EA580C, #C2410C);
+      color: #FFFFFF;
+      border-color: #EA580C;
     }
 
     .mobile-drawer {
@@ -358,7 +436,7 @@
       opacity: 0;
       transition: max-height 0.25s ease, opacity 0.2s ease;
     }
-    .mobile-drawer.open { max-height: 400px; opacity: 1; }
+    .mobile-drawer.open { max-height: 440px; opacity: 1; }
 
     /* WCAG-Safe 0px-to-Auto Deferred AdSense Sponsor Slot */
     .sponsor-slot {
@@ -396,32 +474,34 @@
       body { padding-bottom: 78px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .live-dot { animation: none; }
+      .live-dot, .vq-stroke, .vq-fill, .vq-core { animation: none !important; opacity: 1 !important; }
+      .vq-stroke { stroke-dashoffset: 0 !important; stroke-opacity: 0 !important; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
 
   <div id="scrollProgress" aria-hidden="true"></div>
+  <div class="saffron-grid-bg" aria-hidden="true"></div>
 
   <!-- =========================================================================
-       1. TRICOLOR BAR & CLEAR INDEPENDENT GUIDE NOTICE BAR (100% AdSense-Safe!)
+       1. FULL-WIDTH TRICOLOR BAR & CLEAR INDEPENDENT GUIDE NOTICE BAR
        ========================================================================= -->
   <div class="tricolor-bar w-full" aria-hidden="true"></div>
 
-  <div class="bg-[#5C1D0C] text-orange-50 text-[11.5px] sm:text-xs py-2 px-3 border-b border-orange-400/20">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+  <div class="bg-[#561909] text-orange-50 text-[11.5px] sm:text-xs py-2 px-4 sm:px-6 lg:px-10 xl:px-12 border-b border-orange-400/20">
+    <div class="w-full max-w-[1720px] mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 font-medium">
-        <span class="inline-flex items-center gap-1.5 bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 px-2 py-0.5 rounded-full text-[10.5px] font-bold shrink-0">
+        <span class="inline-flex items-center gap-1.5 bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 px-2.5 py-0.5 rounded-full text-[10.5px] font-bold shrink-0">
           <span class="live-dot"></span> LIVE 2026
         </span>
         <span>
-          स्वतंत्र जन-सूचना गाइड (Velqur) — आधिकारिक वेबसाइट नहीं | सीधा सरकारी पोर्टल:
+          <strong>स्वतंत्र जन-सूचना गाइड (Velqur)</strong> — सरकारी वेबसाइट नहीं | सीधा आधिकारिक पोर्टल:
           <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="underline font-extrabold text-amber-300 hover:text-white ml-0.5">cmkamal.up.gov.in ↗</a>
         </span>
       </div>
 
-      <!-- Accessible Font Size Controls (A- / A / A+) for Families & Elders -->
+      <!-- Accessible Font Size Controls (A- / A / A+) -->
       <div class="hidden sm:flex items-center gap-1.5 shrink-0" role="group" aria-label="Text size controls">
         <span class="text-[10.5px] text-orange-200/80 mr-1">अक्षर साइज:</span>
         <button type="button" data-font="14.5" class="font-sz-btn px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[11px] font-bold cursor-pointer">A-</button>
@@ -432,12 +512,12 @@
   </div>
 
   <!-- =========================================================================
-       2. CLEAN STICKY HEADER WITH MOBILE MENU & THEME TOGGLE
+       2. FULL-WIDTH STICKY HEADER (`max-w-[1720px]`) + MOBILE DRAWER
        ========================================================================= -->
-  <header class="sticky top-0 z-40 border-b-2 border-bhagwa shadow-sm backdrop-blur-xl" style="background: var(--bg-nav);">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-      <a href="#top" data-scroll-target="top" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <!-- Crisp Pure-SVG Lotus Emblem (Zero External Requests) -->
+  <header class="sticky top-0 z-40 border-b-2 border-bhagwa shadow-sm backdrop-blur-xl w-full" style="background: var(--bg-nav);">
+    <div class="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-2.5 flex items-center justify-between gap-4">
+      <a href="#top" data-scroll-target="top" class="flex items-center gap-3 min-w-0">
+        <!-- Pure-SVG Lotus Emblem -->
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#FF6F00] to-[#B45309] text-white flex items-center justify-center shrink-0 shadow-md border border-amber-300/60">
           <svg viewBox="0 0 64 64" class="w-7 h-7 fill-current text-amber-100" aria-hidden="true">
             <path d="M32 10c-4.5 7.5-7 14.5-7 21 0 5 2.4 9.2 7 12.2 4.6-3 7-7.2 7-12.2 0-6.5-2.5-13.5-7-21z"/>
@@ -453,27 +533,40 @@
             CM Kamal Yojana UP 2026
           </span>
           <span class="text-[11px] font-semibold block truncate" style="color: var(--text-muted);">
-            मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना गाइड
+            मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना · Velqur गाइड
           </span>
         </div>
       </a>
 
-      <!-- Desktop Anchor Navigation -->
-      <nav class="hidden lg:flex items-center gap-5 text-[13px] font-bold" style="color: var(--text-sub);" aria-label="Section Navigation">
+      <!-- Wide Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-bold" style="color: var(--text-sub);" aria-label="Section Navigation">
         <a href="#direct-links" data-scroll-target="direct-links" class="hover:text-bhagwa transition-colors">डायरेक्ट लिंक</a>
-        <a href="#overview" data-scroll-target="overview" class="hover:text-bhagwa transition-colors">विवरण</a>
-        <a href="#eligibility" data-scroll-target="eligibility" class="hover:text-bhagwa transition-colors">पात्रता जांच</a>
-        <a href="#documents-checklist" data-scroll-target="documents-checklist" class="hover:text-bhagwa transition-colors">दस्तावेज़</a>
+        <a href="#eligibility" data-scroll-target="eligibility" class="hover:text-bhagwa transition-colors">6-पॉइंट पात्रता</a>
+        <a href="#overview" data-scroll-target="overview" class="hover:text-bhagwa transition-colors">योजना विवरण</a>
+        <a href="#documents-checklist" data-scroll-target="documents-checklist" class="hover:text-bhagwa transition-colors">आवेदन व दस्तावेज़</a>
         <a href="#emi-calc" data-scroll-target="emi-calc" class="hover:text-bhagwa transition-colors">0% लोन EMI</a>
         <a href="#faq" data-scroll-target="faq" class="hover:text-bhagwa transition-colors">FAQ</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
+        <a href="https://velqur.in/" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold soft-box" style="color: var(--heading-brand);" title="Velqur Home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 100 100" class="vq-mark w-4 h-4 block" aria-hidden="true">
+            <g transform="translate(0,4)">
+              <path class="vq-fill vq-l" d="M22 24 L42 24 L64 73.5 L54 96 Z"/>
+              <path class="vq-fill vq-r" d="M106 24 L86 24 L54 96 L74 96 Z"/>
+              <path class="vq-stroke vq-sl" d="M22 24 L42 24 L64 73.5 L54 96 Z" fill="none" stroke-width="2.4" stroke-linejoin="round" pathLength="100"/>
+              <path class="vq-stroke vq-sr" d="M106 24 L86 24 L54 96 L74 96 Z" fill="none" stroke-width="2.4" stroke-linejoin="round" pathLength="100"/>
+              <circle class="vq-core vq-c" cx="64" cy="86.5" r="3.8"/>
+            </g>
+          </svg>
+          <span>Velqur</span>
+        </a>
+
         <a
           href="https://cmkamal.up.gov.in/"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-official-redirect px-3.5 sm:px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5"
+          class="btn-official-redirect px-3.5 sm:px-5 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5"
         >
           <span>आधिकारिक पोर्टल</span>
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -496,74 +589,137 @@
       <nav class="px-4 py-3 grid grid-cols-2 gap-2 text-xs font-bold" aria-label="Mobile Navigation">
         <a href="#direct-links" data-scroll-target="direct-links" class="px-3 py-2.5 rounded-xl soft-box">🔗 डायरेक्ट लिंक</a>
         <a href="#eligibility" data-scroll-target="eligibility" class="px-3 py-2.5 rounded-xl soft-box">✅ 6-पॉइंट पात्रता</a>
-        <a href="#documents-checklist" data-scroll-target="documents-checklist" class="px-3 py-2.5 rounded-xl soft-box">📄 डॉक्यूमेंट चेकलिस्ट</a>
-        <a href="#business-ideas" data-scroll-target="business-ideas" class="px-3 py-2.5 rounded-xl soft-box">🏪 स्वरोजगार सूची</a>
+        <a href="#overview" data-scroll-target="overview" class="px-3 py-2.5 rounded-xl soft-box">📋 योजना विवरण</a>
+        <a href="#documents-checklist" data-scroll-target="documents-checklist" class="px-3 py-2.5 rounded-xl soft-box">📂 डॉक्यूमेंट चेकलिस्ट</a>
         <a href="#emi-calc" data-scroll-target="emi-calc" class="px-3 py-2.5 rounded-xl soft-box">🧮 0% लोन EMI</a>
         <a href="#faq" data-scroll-target="faq" class="px-3 py-2.5 rounded-xl soft-box">❓ सवाल-जवाब (FAQ)</a>
-        <a href="https://tools.velqur.in/compress-pdf-photo" class="col-span-2 px-3 py-2.5 rounded-xl text-center btn-bhagwa">📷 फॉर्म के लिए फोटो/PDF साइज़ कम करें (Free) ↗</a>
+        <a href="https://tools.velqur.in/compress-pdf-photo" class="col-span-2 px-3 py-2.5 rounded-xl text-center btn-bhagwa">📷 फॉर्म फोटो (20–50 KB) / PDF छोटा करें (Free) ↗</a>
       </nav>
     </div>
   </header>
 
-  <!-- Toast Container (Zero alert()) -->
+  <!-- Toast Notification Container (Zero alert()) -->
   <div id="toastWrap" class="fixed bottom-20 md:bottom-5 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none max-w-sm ml-auto" aria-live="polite"></div>
 
-  <main id="top" class="flex-1 max-w-6xl mx-auto w-full px-3.5 sm:px-6 py-5 sm:py-7 space-y-6">
+  <!-- =========================================================================
+       FULL-SCREEN MAIN CONTAINER (`max-w-[1720px]`)
+       ========================================================================= -->
+  <main id="top" class="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-5 sm:py-8 space-y-8">
 
     <!-- =========================================================================
-         3. CLEAN BHAGWA HERO (Zero Risky Hotlinked Images · High-Trust Direct Link Box)
+         3. FULL-SCREEN ROYAL BHAGWA HERO (12-Col Wide Split + Direct Portal Box)
          ========================================================================= -->
-    <section class="bhagwa-hero-bg rounded-2xl overflow-hidden text-white shadow-xl border border-orange-700/50">
-      <div class="p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+    <section class="bhagwa-hero-bg rounded-3xl overflow-hidden text-white shadow-2xl border border-orange-600/50">
 
-        <!-- Left 6 Cols: Headline, Value & Share Actions -->
-        <div class="lg:col-span-6 space-y-4">
+      <!-- Top Dignitaries & UP Mahila Sashaktikaran Strip (Zero-CLS Responsive Layout) -->
+      <div class="bg-black/25 border-b border-white/15 px-4 sm:px-8 lg:px-12 py-4">
+        <div class="grid grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4 items-center">
+          <!-- PM Narendra Modi Portrait Card -->
+          <div class="md:col-span-4 flex items-center gap-2.5 sm:gap-3.5 bg-white/10 backdrop-blur-sm border border-amber-200/30 rounded-2xl px-3 sm:px-4 py-2.5 justify-start">
+            <div class="leader-avatar-ring shrink-0">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Official_portrait_of_Narendra_Modi,_2022_(cropped).jpg?width=260"
+                width="64"
+                height="64"
+                alt="माननीय प्रधानमंत्री श्री नरेन्द्र मोदी जी"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null;this.src='https://placehold.co/160x160/EA580C/FFFFFF?text=PM+Modi';"
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover object-top bg-orange-950 block"
+              />
+            </div>
+            <div class="leading-tight min-w-0">
+              <span class="block text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-amber-200 font-bold truncate">माननीय प्रधानमंत्री, भारत</span>
+              <span class="block text-xs sm:text-base font-extrabold text-white mt-0.5 truncate">श्री नरेन्द्र मोदी जी</span>
+            </div>
+          </div>
+
+          <!-- Center Dignified Scheme Crest & Subtitle (Desktop / Tablet) -->
+          <div class="hidden md:flex md:col-span-4 flex-col items-center justify-center text-center px-2">
+            <div class="inline-flex items-center gap-2 bg-amber-300/20 border border-amber-300/50 text-amber-100 px-4 py-1 rounded-full text-[11px] font-extrabold tracking-wide">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-amber-300 shrink-0" aria-hidden="true"><path d="M12 2l2.4 5.2 5.6.6-4.2 3.8 1.2 5.4L12 14.2 7 17l1.2-5.4L4 7.8l5.6-.6L12 2z"/></svg>
+              <span>उत्तर प्रदेश महिला सशक्तिकरण पहल 2026</span>
+            </div>
+            <p class="text-xs text-orange-100/95 mt-1.5 font-bold tracking-wide">
+              सशक्त नारी · आत्मनिर्भर उत्तर प्रदेश
+            </p>
+          </div>
+
+          <!-- CM Yogi Adityanath Portrait Card -->
+          <div class="md:col-span-4 flex items-center gap-2.5 sm:gap-3.5 bg-white/10 backdrop-blur-sm border border-amber-200/30 rounded-2xl px-3 sm:px-4 py-2.5 justify-end">
+            <div class="leading-tight text-right min-w-0">
+              <span class="block text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-amber-200 font-bold truncate">माननीय मुख्यमंत्री, उत्तर प्रदेश</span>
+              <span class="block text-xs sm:text-base font-extrabold text-white mt-0.5 truncate">योगी आदित्यनाथ जी</span>
+            </div>
+            <div class="leader-avatar-ring shrink-0">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Yogi_Adityanath_(2).jpg?width=260"
+                width="64"
+                height="64"
+                alt="माननीय मुख्यमंत्री योगी आदित्यनाथ जी"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null;this.src='https://placehold.co/160x160/C2410C/FFFFFF?text=CM+Yogi';"
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover object-top bg-orange-950 block"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-9 lg:p-12 xl:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-center">
+
+        <!-- Left 7 Cols: Headline, Scheme Essence, Trust Chips & WhatsApp Share -->
+        <div class="lg:col-span-7 space-y-5">
           <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-            <span class="bg-amber-400 text-[#431407] px-3 py-1 rounded-full">
+            <span class="bg-amber-400 text-[#431407] px-3.5 py-1 rounded-full">
               UP महिला सशक्तिकरण गाइड 2026
             </span>
             <span class="bg-white/15 border border-white/25 text-orange-50 px-3 py-1 rounded-full">
               अपडेट: 26 दिसंबर 2026
             </span>
-            <span class="bg-black/25 border border-white/20 text-amber-200 px-3 py-1 rounded-full">
-              सत्यापित .gov.in लिंक
+            <span class="bg-black/25 border border-white/20 text-emerald-200 px-3 py-1 rounded-full">
+              ✓ सत्यापित .up.gov.in लिंक
             </span>
           </div>
 
-          <h1 class="text-2xl sm:text-4xl font-black leading-tight tracking-tight drop-shadow-sm">
+          <h1 class="text-2xl sm:text-4xl xl:text-[3.1rem] font-black leading-[1.15] tracking-tight drop-shadow-sm">
             मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना
-            <span class="block text-amber-200 text-lg sm:text-2xl font-extrabold mt-1.5">
+            <span class="block text-amber-200 text-lg sm:text-2xl xl:text-3xl font-extrabold mt-2">
               (CM KAMAL Yojana UP 2026)
             </span>
           </h1>
 
-          <p class="text-sm sm:text-[15.5px] text-orange-50 leading-relaxed">
-            उत्तर प्रदेश की <strong>18 से 60 वर्ष</strong> की पात्र महिलाओं को स्वरोजगार हेतु दो किस्तों में <strong>₹20,000 का सीधा सरकारी अनुदान (DBT)</strong> और व्यवसाय बढ़ाने के लिए <strong>₹5 लाख से ₹10 लाख तक 0% ब्याज लोन</strong> की संपूर्ण जानकारी व सीधा पोर्टल लिंक।
+          <p class="text-sm sm:text-base xl:text-[17px] text-orange-50 leading-relaxed max-w-3xl">
+            उत्तर प्रदेश की <strong>18 से 60 वर्ष</strong> की पात्र महिलाओं को स्वरोजगार शुरू करने हेतु दो किस्तों में <strong>₹20,000 का सीधा गैर-वापसी सरकारी अनुदान (DBT)</strong> और व्यवसाय बढ़ाने के लिए <strong>₹5 लाख से ₹10 लाख तक 0% ब्याज वैकल्पिक बैंक लोन</strong> की संपूर्ण, सरल व सत्यापित जानकारी।
           </p>
 
-          <div class="flex flex-wrap gap-2.5 pt-1 text-xs font-bold text-amber-100">
-            <span class="inline-flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">✓ आवेदन शुल्क: ₹0 निशुल्क</span>
-            <span class="inline-flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">✓ सीधा DBT बैंक ट्रांसफर</span>
-            <button id="waShareBtn" type="button" class="btn-wa px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.12.07.72-.17 1.4Z"/></svg>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1 text-xs sm:text-[13px] font-bold text-amber-100">
+            <span class="inline-flex items-center gap-1.5 bg-black/25 border border-white/15 px-3.5 py-2 rounded-xl">✓ आवेदन शुल्क: ₹0 निशुल्क</span>
+            <span class="inline-flex items-center gap-1.5 bg-black/25 border border-white/15 px-3.5 py-2 rounded-xl">✓ सीधा आधार-DBT ट्रांसफर</span>
+            <span class="inline-flex items-center gap-1.5 bg-black/25 border border-white/15 px-3.5 py-2 rounded-xl">✓ 1 परिवार = 1 पात्र महिला</span>
+            <button id="waShareBtn" type="button" class="btn-wa px-4 py-2 text-xs sm:text-[13px] inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.12.07.72-.17 1.4Z"/></svg>
               <span>WhatsApp पर शेयर करें</span>
             </button>
           </div>
         </div>
 
-        <!-- Right 6 Cols: Direct Official Portal Box -->
-        <div class="lg:col-span-6">
-          <div class="bg-white text-stone-900 rounded-2xl p-5 sm:p-6 shadow-2xl border-t-[5px] border-amber-400 space-y-4">
-            <div class="flex items-center justify-between gap-2 pb-3 border-b border-orange-100">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-10 h-10 rounded-xl bg-orange-100 text-bhagwa flex items-center justify-center shrink-0">
+        <!-- Right 5 Cols: Executive Direct Official Portal Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-stone-900 rounded-2xl p-5 sm:p-7 shadow-2xl border-t-[5px] border-amber-400 space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-orange-100">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-11 h-11 rounded-xl bg-orange-100 text-bhagwa flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 </span>
                 <div class="min-w-0">
                   <div class="text-[11px] font-extrabold text-bhagwa uppercase tracking-wide">
                     सीधा आधिकारिक सरकारी पोर्टल (Official URL)
                   </div>
-                  <div class="font-black text-base sm:text-lg text-stone-900 truncate">
+                  <div class="font-mono font-black text-base sm:text-lg text-stone-900 truncate">
                     https://cmkamal.up.gov.in/
                   </div>
                 </div>
@@ -584,391 +740,410 @@
             </a>
 
             <div class="grid grid-cols-2 gap-2.5">
-              <a href="#eligibility" data-scroll-target="eligibility" class="btn-bhagwa py-2.5 px-3 text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 text-center">
+              <a href="#eligibility" data-scroll-target="eligibility" class="btn-bhagwa py-3 px-3 text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 text-center">
                 <span>✅ 6-पॉइंट पात्रता जांचें</span>
               </a>
               <button
                 type="button"
                 id="copyOfficialUrlBtn"
-                class="bg-orange-50 hover:bg-orange-100 text-bhagwaDark border border-orange-300 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+                class="bg-orange-50 hover:bg-orange-100 text-bhagwaDark border border-orange-300 font-bold py-3 px-3 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
               >
                 <span id="copyUrlLabel">📋 लिंक कॉपी करें</span>
               </button>
             </div>
 
-            <div class="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 text-[11.5px] text-amber-950 flex flex-wrap items-center justify-between gap-2">
-              <span>🛡 यह एक स्वतंत्र गाइड है — आवेदन केवल सरकारी पोर्टल पर ही होता है।</span>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-[11.5px] text-amber-950 flex flex-wrap items-center justify-between gap-2">
+              <span>🛡 स्वतंत्र गाइड (Velqur) — आवेदन केवल सरकारी पोर्टल पर ही करें।</span>
               <span class="font-extrabold text-indiaGreen">शुल्क: ₹0</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 4 Key Highlights Strip -->
-      <div class="bg-[#5C1D0C]/85 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-x divide-white/15">
-        <div class="p-4 text-center">
-          <div class="text-xl sm:text-2xl font-black text-amber-300">₹20,000</div>
-          <div class="text-xs text-orange-100 mt-0.5 font-medium">कुल अनुदान (₹10,000 × 2)</div>
+      <!-- 4 Key Highlights Metric Bar -->
+      <div class="bg-[#4D1708]/90 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-x divide-white/15">
+        <div class="p-4 sm:p-5 text-center">
+          <div class="text-xl sm:text-2xl xl:text-3xl font-black text-amber-300">₹20,000</div>
+          <div class="text-xs sm:text-[13px] text-orange-100 mt-0.5 font-medium">कुल गैर-वापसी अनुदान (₹10K × 2)</div>
         </div>
-        <div class="p-4 text-center">
-          <div class="text-xl sm:text-2xl font-black text-emerald-300">₹5 – ₹10 लाख</div>
-          <div class="text-xs text-orange-100 mt-0.5 font-medium">0% ब्याज वैकल्पिक लोन</div>
+        <div class="p-4 sm:p-5 text-center">
+          <div class="text-xl sm:text-2xl xl:text-3xl font-black text-emerald-300">₹5 – ₹10 लाख</div>
+          <div class="text-xs sm:text-[13px] text-orange-100 mt-0.5 font-medium">0% ब्याज वैकल्पिक व्यवसाय लोन</div>
         </div>
-        <div class="p-4 text-center">
-          <div class="text-xl sm:text-2xl font-black text-white">18 – 60 वर्ष</div>
-          <div class="text-xs text-orange-100 mt-0.5 font-medium">UP निवासी महिला आयु सीमा</div>
+        <div class="p-4 sm:p-5 text-center">
+          <div class="text-xl sm:text-2xl xl:text-3xl font-black text-white">18 – 60 वर्ष</div>
+          <div class="text-xs sm:text-[13px] text-orange-100 mt-0.5 font-medium">UP निवासी महिला आयु सीमा</div>
         </div>
-        <div class="p-4 text-center">
-          <div class="text-xl sm:text-2xl font-black text-amber-200">1 परिवार = 1 लाभ</div>
-          <div class="text-xs text-orange-100 mt-0.5 font-medium">ऑनलाइन व CSC दोनों निशुल्क</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         4. DIRECT IMPORTANT LINKS TABLE
-         ========================================================================= -->
-    <section id="direct-links" class="portal-card overflow-hidden">
-      <div class="bg-gradient-to-r from-[#9A3412] to-[#EA580C] text-white px-5 py-3.5 flex items-center justify-between gap-2">
-        <h2 class="font-extrabold text-base sm:text-lg">
-          🔗 CM Kamal Yojana UP — सभी महत्वपूर्ण डायरेक्ट लिंक
-        </h2>
-        <span class="text-[11px] bg-white/20 px-2.5 py-0.5 rounded-full font-bold shrink-0">Verified .gov.in</span>
-      </div>
-
-      <div class="divide-y text-sm" style="border-color: var(--border-soft);">
-        <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="font-extrabold" style="color: var(--heading-brand);">1. CM Kamal Yojana आधिकारिक वेबसाइट होमपेज</div>
-            <div class="text-xs mt-0.5" style="color: var(--text-muted);">सीधे उत्तर प्रदेश सरकार के आधिकारिक पोर्टल (cmkamal.up.gov.in) पर जाएं</div>
-          </div>
-          <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-official-redirect px-4 py-2.5 text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shrink-0">
-            <span>Open Portal ↗</span>
-          </a>
-        </div>
-
-        <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="font-extrabold" style="color: var(--heading-brand);">2. ऑनलाइन आवेदन व स्टेटस चेक (Registration / Status)</div>
-            <div class="text-xs mt-0.5" style="color: var(--text-muted);">'स्वयं आवेदन करना है' से पंजीकरण करें या Application Number से भुगतान स्टेटस देखें</div>
-          </div>
-          <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-bhagwa px-4 py-2.5 text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shrink-0">
-            <span>Apply / Status ↗</span>
-          </a>
-        </div>
-
-        <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="font-extrabold" style="color: var(--heading-brand);">3. आधार बैंक DBT सीडिंग स्टेटस (UIDAI myAadhaar)</div>
-            <div class="text-xs mt-0.5" style="color: var(--text-muted);">₹10,000 की किस्त बिना रुके पाने के लिए चेक करें कि आपका बैंक खाता आधार/NPCI से जुड़ा है या नहीं</div>
-          </div>
-          <a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shrink-0 soft-box" style="color: var(--heading-brand);">
-            <span>Check Bank DBT ↗</span>
-          </a>
-        </div>
-
-        <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="font-extrabold" style="color: var(--heading-brand);">4. भारत सरकार MyScheme आधिकारिक विवरण</div>
-            <div class="text-xs mt-0.5" style="color: var(--text-muted);">myscheme.gov.in पर CM Kamal Yojana के सरकारी दिशानिर्देश पढ़ें</div>
-          </div>
-          <a href="https://www.myscheme.gov.in/schemes/cm-kamal" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shrink-0 soft-box" style="color: var(--heading-brand);">
-            <span>MyScheme.gov.in ↗</span>
-          </a>
+        <div class="p-4 sm:p-5 text-center">
+          <div class="text-xl sm:text-2xl xl:text-3xl font-black text-amber-200">100% निशुल्क</div>
+          <div class="text-xs sm:text-[13px] text-orange-100 mt-0.5 font-medium">ऑनलाइन व CSC दोनों पर ₹0 शुल्क</div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         5. UPGRADED 6-POINT INTERACTIVE ELIGIBILITY CHECKER (Zero Data Stored)
+         4. FULL-SCREEN 12-COL ROW: DIRECT VERIFIED LINKS (5 COLS) + 6-POINT ELIGIBILITY (7 COLS)
          ========================================================================= -->
-    <section id="eligibility" class="portal-card p-5 sm:p-7 space-y-5">
-      <div class="border-b pb-4" style="border-color: var(--border-soft);">
-        <h2 class="font-extrabold text-lg sm:text-xl" style="color: var(--heading-brand);">
-          ✅ 6-पॉइंट CM Kamal Yojana पात्रता जांच (Instant Eligibility Checker)
-        </h2>
-        <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
-          आवेदन करने से पहले सभी 6 मुख्य शर्तें जांच लें ताकि फॉर्म रिजेक्ट न हो (कोई डेटा सेव नहीं होता):
-        </p>
-      </div>
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-sm">
-        <div class="soft-box rounded-xl p-4 space-y-2">
-          <p class="font-bold text-xs sm:text-sm" style="color: var(--heading-brand);">1. क्या आप उत्तर प्रदेश की स्थायी निवासी महिला हैं?</p>
-          <div class="flex gap-5 text-xs sm:text-sm">
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q1" value="yes" checked class="w-4 h-4 accent-orange-600" /> हाँ</label>
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q1" value="no" class="w-4 h-4 accent-orange-600" /> नहीं</label>
-          </div>
+      <!-- Left 5 Cols: All 4 Direct Verified Links -->
+      <div id="direct-links" class="xl:col-span-5 portal-card overflow-hidden flex flex-col">
+        <div class="bg-gradient-to-r from-[#9A3412] to-[#EA580C] text-white px-5 py-4 flex items-center justify-between gap-2">
+          <h2 class="font-extrabold text-base sm:text-lg">🔗 सभी महत्वपूर्ण डायरेक्ट लिंक</h2>
+          <span class="font-mono text-[10.5px] bg-white/20 px-2.5 py-0.5 rounded-full font-bold shrink-0">VERIFIED .GOV.IN</span>
         </div>
 
-        <div class="soft-box rounded-xl p-4 space-y-2">
-          <p class="font-bold text-xs sm:text-sm" style="color: var(--heading-brand);">2. 1 जनवरी 2027 तक उम्र 18 से 60 वर्ष के बीच है?</p>
-          <div class="flex gap-5 text-xs sm:text-sm">
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q2" value="yes" checked class="w-4 h-4 accent-orange-600" /> हाँ</label>
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q2" value="no" class="w-4 h-4 accent-orange-600" /> नहीं</label>
+        <div class="divide-y text-sm flex-1 flex flex-col justify-between" style="border-color: var(--border-soft);">
+          <div class="p-4 sm:px-5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm" style="color: var(--heading-brand);">1. CM Kamal आधिकारिक होमपेज</div>
+              <div class="text-xs mt-0.5" style="color: var(--text-muted);">सीधे cmkamal.up.gov.in पोर्टल पर जाएं</div>
+            </div>
+            <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-official-redirect px-3.5 py-2 text-xs shrink-0">Open ↗</a>
           </div>
-        </div>
 
-        <div class="soft-box rounded-xl p-4 space-y-2">
-          <p class="font-bold text-xs sm:text-sm" style="color: var(--heading-brand);">3. UP मतदाता सूची (Voter ID / Form-6) उपलब्ध है?</p>
-          <div class="flex gap-5 text-xs sm:text-sm">
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q3" value="yes" checked class="w-4 h-4 accent-orange-600" /> हाँ</label>
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q3" value="no" class="w-4 h-4 accent-orange-600" /> नहीं</label>
+          <div class="p-4 sm:px-5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm" style="color: var(--heading-brand);">2. ऑनलाइन आवेदन व स्टेटस चेक</div>
+              <div class="text-xs mt-0.5" style="color: var(--text-muted);">स्वयं पंजीकरण (Self-Apply) या Application Status</div>
+            </div>
+            <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-bhagwa px-3.5 py-2 text-xs shrink-0">Apply ↗</a>
           </div>
-        </div>
 
-        <div class="soft-box rounded-xl p-4 space-y-2">
-          <p class="font-bold text-xs sm:text-sm" style="color: var(--heading-brand);">4. क्या आप या पति आयकरदाता / सरकारी कर्मचारी हैं?</p>
-          <div class="flex gap-5 text-xs sm:text-sm">
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q4" value="no" checked class="w-4 h-4 accent-orange-600" /> नहीं</label>
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q4" value="yes" class="w-4 h-4 accent-orange-600" /> हाँ</label>
+          <div class="p-4 sm:px-5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm" style="color: var(--heading-brand);">3. आधार बैंक DBT सीडिंग स्टेटस</div>
+              <div class="text-xs mt-0.5" style="color: var(--text-muted);">UIDAI myAadhaar पर Bank Seeding कन्फर्म करें</div>
+            </div>
+            <a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border font-bold text-xs shrink-0 soft-box" style="color: var(--heading-brand);">Check DBT ↗</a>
           </div>
-        </div>
 
-        <div class="soft-box rounded-xl p-4 space-y-2">
-          <p class="font-bold text-xs sm:text-sm" style="color: var(--heading-brand);">5. क्या परिवार की किसी अन्य महिला ने आवेदन किया है?</p>
-          <div class="flex gap-5 text-xs sm:text-sm">
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q5" value="no" checked class="w-4 h-4 accent-orange-600" /> नहीं (केवल मैं)</label>
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q5" value="yes" class="w-4 h-4 accent-orange-600" /> हाँ</label>
-          </div>
-        </div>
-
-        <div class="soft-box rounded-xl p-4 space-y-2">
-          <p class="font-bold text-xs sm:text-sm" style="color: var(--heading-brand);">6. क्या आपका बैंक खाता आधार (NPCI DBT) से लिंक है?</p>
-          <div class="flex gap-5 text-xs sm:text-sm">
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q6" value="yes" checked class="w-4 h-4 accent-orange-600" /> हाँ</label>
-            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold"><input type="radio" name="q6" value="no" class="w-4 h-4 accent-orange-600" /> नहीं / पता नहीं</label>
+          <div class="p-4 sm:px-5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm" style="color: var(--heading-brand);">4. भारत सरकार MyScheme विवरण</div>
+              <div class="text-xs mt-0.5" style="color: var(--text-muted);">myscheme.gov.in पर आधिकारिक दिशानिर्देश पढ़ें</div>
+            </div>
+            <a href="https://www.myscheme.gov.in/schemes/cm-kamal" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border font-bold text-xs shrink-0 soft-box" style="color: var(--heading-brand);">MyScheme ↗</a>
           </div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
-        <button type="button" id="checkEligibilityBtn" class="btn-bhagwa px-6 py-3 text-sm inline-flex items-center gap-2">
-          <span>🔍 अभी पात्रता जांचें (Check Now)</span>
-        </button>
+      <!-- Right 7 Cols: Upgraded 6-Point Interactive Eligibility Checker -->
+      <div id="eligibility" class="xl:col-span-7 portal-card p-5 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="space-y-4">
+          <div class="border-b pb-3.5" style="border-color: var(--border-soft);">
+            <h2 class="font-extrabold text-lg sm:text-xl" style="color: var(--heading-brand);">
+              ✅ 6-पॉइंट CM Kamal Yojana पात्रता जांच (Instant Eligibility Checker)
+            </h2>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
+              फॉर्म भरने से पहले सभी 6 नियम चेक करें ताकि आवेदन रिजेक्ट न हो (100% प्राइवेट — कोई डेटा सेव नहीं होता):
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+            <div class="soft-box rounded-xl p-3.5 space-y-2">
+              <p class="font-bold text-xs sm:text-[13px]" style="color: var(--heading-brand);">1. उत्तर प्रदेश की स्थायी निवासी महिला?</p>
+              <div class="flex gap-4 text-xs font-semibold">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q1" value="yes" checked class="w-4 h-4 accent-orange-600" /> हाँ</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q1" value="no" class="w-4 h-4 accent-orange-600" /> नहीं</label>
+              </div>
+            </div>
+
+            <div class="soft-box rounded-xl p-3.5 space-y-2">
+              <p class="font-bold text-xs sm:text-[13px]" style="color: var(--heading-brand);">2. 1 Jan 2027 तक उम्र 18–60 वर्ष?</p>
+              <div class="flex gap-4 text-xs font-semibold">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q2" value="yes" checked class="w-4 h-4 accent-orange-600" /> हाँ</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q2" value="no" class="w-4 h-4 accent-orange-600" /> नहीं</label>
+              </div>
+            </div>
+
+            <div class="soft-box rounded-xl p-3.5 space-y-2">
+              <p class="font-bold text-xs sm:text-[13px]" style="color: var(--heading-brand);">3. UP Voter ID या Form-6 रसीद है?</p>
+              <div class="flex gap-4 text-xs font-semibold">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q3" value="yes" checked class="w-4 h-4 accent-orange-600" /> हाँ</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q3" value="no" class="w-4 h-4 accent-orange-600" /> नहीं</label>
+              </div>
+            </div>
+
+            <div class="soft-box rounded-xl p-3.5 space-y-2">
+              <p class="font-bold text-xs sm:text-[13px]" style="color: var(--heading-brand);">4. पति/पत्नी आयकरदाता या सरकारी कर्मी?</p>
+              <div class="flex gap-4 text-xs font-semibold">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q4" value="no" checked class="w-4 h-4 accent-orange-600" /> नहीं</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q4" value="yes" class="w-4 h-4 accent-orange-600" /> हाँ</label>
+              </div>
+            </div>
+
+            <div class="soft-box rounded-xl p-3.5 space-y-2">
+              <p class="font-bold text-xs sm:text-[13px]" style="color: var(--heading-brand);">5. परिवार से किसी अन्य महिला ने भरा है?</p>
+              <div class="flex gap-4 text-xs font-semibold">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q5" value="no" checked class="w-4 h-4 accent-orange-600" /> नहीं</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q5" value="yes" class="w-4 h-4 accent-orange-600" /> हाँ</label>
+              </div>
+            </div>
+
+            <div class="soft-box rounded-xl p-3.5 space-y-2">
+              <p class="font-bold text-xs sm:text-[13px]" style="color: var(--heading-brand);">6. बैंक खाता आधार (NPCI DBT) लिंक है?</p>
+              <div class="flex gap-4 text-xs font-semibold">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q6" value="yes" checked class="w-4 h-4 accent-orange-600" /> हाँ</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="q6" value="no" class="w-4 h-4 accent-orange-600" /> नहीं / पता नहीं</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <button type="button" id="checkEligibilityBtn" class="btn-bhagwa px-6 py-3 text-sm inline-flex items-center gap-2">
+            <span>🔍 अभी पात्रता जांचें (Check Eligibility)</span>
+          </button>
+          <div id="eligibilityResult" class="hidden rounded-xl p-4 border text-sm leading-relaxed"></div>
+        </div>
       </div>
 
-      <div id="eligibilityResult" class="hidden rounded-xl p-4 border text-sm leading-relaxed"></div>
     </section>
 
     <!-- =========================================================================
-         6. OVERVIEW TABLE + INTERACTIVE DOCUMENT CHECKLIST + STEP-BY-STEP APPLY
+         5. FULL-SCREEN 12-COL ROW: OVERVIEW TABLE (6 COLS) + STEP-BY-STEP + DOC CHECKLIST (6 COLS)
          ========================================================================= -->
-    <section id="overview" class="portal-card overflow-hidden">
-      <div class="soft-box border-b px-5 py-4" style="border-color: var(--border-soft);">
-        <h2 class="font-extrabold text-lg sm:text-xl" style="color: var(--heading-brand);">
-          📋 CM Kamal Yojana UP 2026 — योजना का संपूर्ण विवरण
-        </h2>
-        <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
-          ग्रामीण एवं शहरी महिलाओं को स्वरोजगार से जोड़कर आर्थिक रूप से आत्मनिर्भर बनाने की योजना।
-        </p>
-      </div>
+    <section id="overview" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm border-collapse">
-          <tbody class="divide-y" style="border-color: var(--border-soft);">
-            <tr>
-              <th class="py-3.5 px-5 soft-box font-bold w-5/12 sm:w-4/12" style="color: var(--heading-brand);">योजना का पूरा नाम</th>
-              <td class="py-3.5 px-5 font-semibold">मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना (CM KAMAL Yojana UP)</td>
-            </tr>
-            <tr>
-              <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">आधिकारिक वेबसाइट</th>
-              <td class="py-3.5 px-5"><a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="font-extrabold underline" style="color: var(--accent);">https://cmkamal.up.gov.in/ ↗</a></td>
-            </tr>
-            <tr>
-              <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">पहली अनुदान किस्त (Grant 1)</th>
-              <td class="py-3.5 px-5"><strong>₹10,000</strong> (सत्यापन के बाद सीधे आधार-लिंक्ड DBT बैंक खाते में; गैर-वापसी अनुदान)</td>
-            </tr>
-            <tr>
-              <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">दूसरी अनुदान किस्त (Grant 2)</th>
-              <td class="py-3.5 px-5"><strong>₹10,000</strong> (स्वरोजगार चयन, प्रशिक्षण एवं पात्र बैंक लोन स्वीकृति के बाद)</td>
-            </tr>
-            <tr>
-              <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">ब्याज-मुक्त व्यवसाय लोन</th>
-              <td class="py-3.5 px-5">चरण 1 में <strong>₹5 लाख</strong> तक तथा समय पर पुनर्भुगतान के बाद चरण 2 में <strong>₹10 लाख</strong> तक (0% ब्याज, वैकल्पिक)</td>
-            </tr>
-            <tr>
-              <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">आयु सीमा व सीमा नियम</th>
-              <td class="py-3.5 px-5">18 से 60 वर्ष (1 जनवरी 2027 के अनुसार) · एक परिवार से केवल एक पात्र महिला</td>
-            </tr>
-            <tr>
-              <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">आवेदन माध्यम व शुल्क</th>
-              <td class="py-3.5 px-5">ऑनलाइन (स्वयं/सहायक) व ऑफलाइन (CSC / ग्राम सचिवालय / नगर निकाय) — <strong>₹0 निशुल्क</strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <!-- Left 6 Cols: Complete Scheme Overview Table -->
+      <div class="xl:col-span-6 portal-card overflow-hidden">
+        <div class="soft-box border-b px-5 py-4" style="border-color: var(--border-soft);">
+          <h2 class="font-extrabold text-lg sm:text-xl" style="color: var(--heading-brand);">
+            📋 CM Kamal Yojana UP 2026 — संपूर्ण विवरण तालिका
+          </h2>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
+            उत्तर प्रदेश की ग्रामीण एवं शहरी महिलाओं को स्वरोजगार से जोड़कर आत्मनिर्भर बनाने की योजना।
+          </p>
+        </div>
 
-    <!-- Interactive Document Readiness Checklist + Step-by-Step Guide -->
-    <section id="documents-checklist" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- Left 7 Cols: Step-by-Step Guide -->
-      <div class="lg:col-span-7 portal-card p-5 sm:p-7 space-y-5">
-        <h2 class="font-extrabold text-lg sm:text-xl" style="color: var(--heading-brand);">
-          📝 ऑनलाइन आवेदन कैसे करें? (Step-by-Step)
-        </h2>
-
-        <ol class="space-y-3.5 text-sm" style="color: var(--text-sub);">
-          <li class="flex gap-3 items-start">
-            <span class="w-7 h-7 rounded-full bg-bhagwa text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">1</span>
-            <span>उत्तर प्रदेश सरकार के आधिकारिक पोर्टल <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="font-extrabold underline" style="color: var(--accent);">cmkamal.up.gov.in</a> पर जाएं।</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="w-7 h-7 rounded-full bg-bhagwa text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">2</span>
-            <span>होमपेज पर <strong>'स्वयं आवेदन करना है (Self-Registration)'</strong> या <strong>'Assisted Registration'</strong> विकल्प चुनें।</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="w-7 h-7 rounded-full bg-bhagwa text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">3</span>
-            <span>अपना 12-अंकों का <strong>आधार नंबर</strong> दर्ज करें और आधार-लिंक्ड मोबाइल पर आए OTP से e-KYC पूरा करें।</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="w-7 h-7 rounded-full bg-bhagwa text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">4</span>
-            <span>अपना <strong>UP Voter ID (EPIC)</strong> या <strong>22-अंकों की Form-6 रसीद</strong>, पता (जिला/ब्लॉक/गाँव) और प्रस्तावित स्वरोजगार चुनें।</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="w-7 h-7 rounded-full bg-bhagwa text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">5</span>
-            <span>स्व-घोषणा (Self-Declaration) पढ़कर सहमति दें, Captcha भरें, फॉर्म सबमिट करें और <strong>Application Number</strong> का स्क्रीनशॉट सुरक्षित रखें।</span>
-          </li>
-        </ol>
-
-        <div class="soft-box rounded-xl p-4 text-xs sm:text-[13px] space-y-1.5" style="color: var(--text-sub);">
-          <div class="font-extrabold" style="color: var(--heading-brand);">🏛 ऑफलाइन सहायता केंद्र (Offline Help Centers):</div>
-          <p><strong>ग्रामीण क्षेत्र:</strong> ग्राम पंचायत सचिवालय, BC सखी, समूह सखी या नज़दीकी जन सेवा केंद्र (CSC)।</p>
-          <p><strong>शहरी क्षेत्र:</strong> नगर निगम, नगर पालिका परिषद या अधिकृत शहरी निकाय सहायता केंद्र।</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <tbody class="divide-y" style="border-color: var(--border-soft);">
+              <tr>
+                <th class="py-3.5 px-5 soft-box font-bold w-5/12 sm:w-4/12" style="color: var(--heading-brand);">योजना का पूरा नाम</th>
+                <td class="py-3.5 px-5 font-semibold">मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना (CM KAMAL Yojana UP)</td>
+              </tr>
+              <tr>
+                <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">आधिकारिक वेबसाइट</th>
+                <td class="py-3.5 px-5"><a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="font-mono font-extrabold underline" style="color: var(--accent);">https://cmkamal.up.gov.in/ ↗</a></td>
+              </tr>
+              <tr>
+                <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">पहली किस्त (Grant 1)</th>
+                <td class="py-3.5 px-5"><strong>₹10,000</strong> (सत्यापन के बाद सीधे आधार-लिंक्ड DBT बैंक खाते में; गैर-वापसी अनुदान)</td>
+              </tr>
+              <tr>
+                <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">दूसरी किस्त (Grant 2)</th>
+                <td class="py-3.5 px-5"><strong>₹10,000</strong> (स्वरोजगार चयन, प्रशिक्षण एवं पात्र बैंक लोन स्वीकृत होने पर)</td>
+              </tr>
+              <tr>
+                <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">0% ब्याज व्यवसाय लोन</th>
+                <td class="py-3.5 px-5">चरण 1 में <strong>₹5 लाख</strong> तक और समय पर पुनर्भुगतान पर चरण 2 में <strong>₹10 लाख</strong> तक (वैकल्पिक)</td>
+              </tr>
+              <tr>
+                <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">पात्र आयु व नियम</th>
+                <td class="py-3.5 px-5">18 से 60 वर्ष (1 जनवरी 2027 के अनुसार) · एक परिवार से केवल एक पात्र महिला</td>
+              </tr>
+              <tr>
+                <th class="py-3.5 px-5 soft-box font-bold" style="color: var(--heading-brand);">आवेदन माध्यम व शुल्क</th>
+                <td class="py-3.5 px-5">ऑनलाइन (स्वयं / सहायक) व ऑफलाइन (CSC / ग्राम सचिवालय / नगर निकाय) — <strong>₹0 निशुल्क</strong></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <!-- Right 5 Cols: Interactive Document Readiness Checklist + Free Photo/PDF Compressor Link -->
-      <div class="lg:col-span-5 space-y-5">
+      <!-- Right 6 Cols: Step-by-Step Guide + Interactive Document Checklist + Fraud Alert -->
+      <div id="documents-checklist" class="xl:col-span-6 space-y-6">
         <div class="portal-card p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="font-extrabold text-base sm:text-lg" style="color: var(--heading-brand);">📂 डॉक्यूमेंट चेकलिस्ट (टिक करें)</h2>
-            <span id="docProgressText" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full soft-box" style="color: var(--accent);">0/5 तैयार</span>
-          </div>
-          <div class="w-full h-2 rounded-full overflow-hidden soft-box">
-            <div id="docProgressBar" class="h-full bg-indiaGreen transition-all duration-200" style="width: 0%;"></div>
-          </div>
+          <h2 class="font-extrabold text-lg sm:text-xl" style="color: var(--heading-brand);">
+            📝 ऑनलाइन आवेदन कैसे करें? (Step-by-Step)
+          </h2>
 
-          <div class="space-y-2.5 text-xs sm:text-sm" id="docChecklist">
-            <label class="doc-check-item flex items-start gap-2.5 cursor-pointer"><input type="checkbox" class="mt-1 w-4 h-4 accent-orange-600 shrink-0" /><span><strong>आधार कार्ड</strong> (मोबाइल नंबर लिंक होना अनिवार्य)</span></label>
-            <label class="doc-check-item flex items-start gap-2.5 cursor-pointer"><input type="checkbox" class="mt-1 w-4 h-4 accent-orange-600 shrink-0" /><span><strong>UP Voter ID (EPIC)</strong> या Form-6 रसीद संख्या</span></label>
-            <label class="doc-check-item flex items-start gap-2.5 cursor-pointer"><input type="checkbox" class="mt-1 w-4 h-4 accent-orange-600 shrink-0" /><span>आवेदिका का <strong>आधार-लिंक्ड (DBT Active) बैंक खाता</strong></span></label>
-            <label class="doc-check-item flex items-start gap-2.5 cursor-pointer"><input type="checkbox" class="mt-1 w-4 h-4 accent-orange-600 shrink-0" /><span>चालू मोबाइल नंबर (e-KYC OTP प्राप्त करने हेतु)</span></label>
-            <label class="doc-check-item flex items-start gap-2.5 cursor-pointer"><input type="checkbox" class="mt-1 w-4 h-4 accent-orange-600 shrink-0" /><span>निवास / राशन कार्ड व पासपोर्ट फोटो (यदि माँगा जाए)</span></label>
-          </div>
+          <ol class="space-y-3 text-xs sm:text-sm" style="color: var(--text-sub);">
+            <li class="flex gap-3 items-start">
+              <span class="w-6 h-6 rounded-full bg-bhagwa text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>उत्तर प्रदेश सरकार के आधिकारिक पोर्टल <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="font-extrabold underline" style="color: var(--accent);">cmkamal.up.gov.in</a> पर जाएं।</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="w-6 h-6 rounded-full bg-bhagwa text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>होमपेज पर <strong>'स्वयं आवेदन करना है (Self-Registration)'</strong> या <strong>'Assisted Registration'</strong> विकल्प चुनें।</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="w-6 h-6 rounded-full bg-bhagwa text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>अपना 12-अंकों का <strong>आधार नंबर</strong> दर्ज करें और आधार-लिंक्ड मोबाइल OTP से e-KYC सत्यापित करें।</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="w-6 h-6 rounded-full bg-bhagwa text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span><strong>UP Voter ID (EPIC)</strong> या <strong>22-अंकों की Form-6 रसीद</strong>, पता (जिला/ब्लॉक/गाँव) और प्रस्तावित स्वरोजगार चुनें।</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="w-6 h-6 rounded-full bg-bhagwa text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <span>स्व-घोषणा स्वीकार कर Captcha भरें, सबमिट करें और <strong>Application Number</strong> सुरक्षित रखें।</span>
+            </li>
+          </ol>
 
-          <!-- Helpful Cross-Link to Velqur Free Photo/PDF Compressor -->
-          <div class="pt-3 border-t" style="border-color: var(--border-soft);">
-            <a href="https://tools.velqur.in/compress-pdf-photo" class="w-full py-2.5 px-3 rounded-xl soft-box text-xs font-bold flex items-center justify-between gap-2 hover:border-orange-500 transition" style="color: var(--heading-brand);">
-              <span>📷 फॉर्म के लिए फोटो (20–50 KB) या PDF छोटा करें</span>
+          <div class="soft-box rounded-xl p-3.5 text-xs space-y-1" style="color: var(--text-sub);">
+            <div class="font-extrabold" style="color: var(--heading-brand);">🏛 ऑफलाइन सहायता केंद्र (Offline Help Centers):</div>
+            <p><strong>ग्रामीण क्षेत्र:</strong> ग्राम पंचायत सचिवालय, BC सखी, समूह सखी या जन सेवा केंद्र (CSC) | <strong>शहरी क्षेत्र:</strong> नगर निगम / नगर पालिका सहायता केंद्र।</p>
+          </div>
+        </div>
+
+        <!-- Split Sub-Row: Interactive Document Checklist + Anti-Fraud Helplines -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="portal-card p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-sm sm:text-base" style="color: var(--heading-brand);">📂 डॉक्यूमेंट चेकलिस्ट</h3>
+              <span id="docProgressText" class="font-mono text-[11px] font-extrabold px-2.5 py-0.5 rounded-full soft-box" style="color: var(--accent);">0/5 तैयार</span>
+            </div>
+            <div class="w-full h-2 rounded-full overflow-hidden soft-box">
+              <div id="docProgressBar" class="h-full bg-indiaGreen transition-all duration-200" style="width: 0%;"></div>
+            </div>
+
+            <div class="space-y-2 text-xs" id="docChecklist">
+              <label class="doc-check-item flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 w-4 h-4 accent-orange-600 shrink-0" /><span><strong>आधार कार्ड</strong> (मोबाइल लिंक अनिवार्य)</span></label>
+              <label class="doc-check-item flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 w-4 h-4 accent-orange-600 shrink-0" /><span><strong>UP Voter ID</strong> या Form-6 रसीद</span></label>
+              <label class="doc-check-item flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 w-4 h-4 accent-orange-600 shrink-0" /><span><strong>आधार-DBT Active बैंक खाता</strong></span></label>
+              <label class="doc-check-item flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 w-4 h-4 accent-orange-600 shrink-0" /><span>चालू मोबाइल नंबर (e-KYC OTP हेतु)</span></label>
+              <label class="doc-check-item flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 w-4 h-4 accent-orange-600 shrink-0" /><span>निवास / राशन कार्ड व पासपोर्ट फोटो</span></label>
+            </div>
+
+            <a href="https://tools.velqur.in/compress-pdf-photo" class="w-full py-2 px-3 rounded-xl soft-box text-[11.5px] font-bold flex items-center justify-between gap-2 hover:border-orange-500 transition" style="color: var(--heading-brand);">
+              <span>📷 फोटो (20–50 KB) / PDF छोटा करें</span>
               <span style="color: var(--accent);">Free ↗</span>
             </a>
           </div>
-        </div>
 
-        <!-- Anti-Fraud & Click-to-Call Helplines -->
-        <div class="bg-red-50 dark:bg-red-950/35 border border-red-200 dark:border-red-500/35 rounded-2xl p-5 space-y-2 text-xs sm:text-[13px] text-red-950 dark:text-red-100">
-          <div class="font-extrabold text-red-700 dark:text-red-300 text-sm">⚠️ फर्जी वेबसाइट और ठगी से सावधान!</div>
-          <p class="leading-relaxed">
-            CM Kamal Yojana का आवेदन <strong>100% निशुल्क</strong> है। किसी भी एजेंट, WhatsApp लिंक या कॉल पर <strong>पैसे, आधार OTP या बैंक PIN कभी न दें</strong>।
-          </p>
-          <div class="flex flex-wrap gap-2 pt-1.5 font-bold">
-            <a href="tel:1076" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs">📞 UP CM हेल्पलाइन: 1076</a>
-            <a href="tel:1930" class="px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-900/60 text-red-800 dark:text-red-200 border border-red-300 dark:border-red-700 text-xs">🛡 साइबर क्राइम: 1930</a>
+          <div class="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-500/35 rounded-[22px] p-5 flex flex-col justify-between gap-3 text-xs text-red-950 dark:text-red-100">
+            <div class="space-y-2">
+              <div class="font-extrabold text-red-700 dark:text-red-300 text-sm">⚠️ फर्जी वेबसाइट व ठगी से सावधान!</div>
+              <p class="leading-relaxed">
+                CM Kamal Yojana का आवेदन <strong>100% निशुल्क (₹0)</strong> है। किसी भी अनजान कॉल, WhatsApp लिंक या एजेंट को <strong>पैसे, आधार OTP या बैंक PIN कभी न दें</strong>।
+              </p>
+              <p class="leading-relaxed opacity-90">
+                वेबसाइट खोलने से पहले ब्राउज़र में हमेशा <code class="font-mono font-bold">.up.gov.in</code> अवश्य जांचें।
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1 font-bold">
+              <a href="tel:1076" class="flex-1 text-center px-3 py-2 rounded-xl bg-red-600 text-white text-xs hover:bg-red-700 transition">📞 CM हेल्पलाइन: 1076</a>
+              <a href="tel:1930" class="flex-1 text-center px-3 py-2 rounded-xl bg-red-100 dark:bg-red-900/60 text-red-800 dark:text-red-200 border border-red-300 dark:border-red-700 text-xs">🛡 साइबर: 1930</a>
+            </div>
           </div>
         </div>
       </div>
+
     </section>
 
     <!-- =========================================================================
-         7. ELIGIBLE SELF-EMPLOYMENT / BUSINESS CATEGORIES (High-Value Citizen Info)
+         6. FULL-SCREEN 0% INTEREST BUSINESS LOAN EMI + BANK SAVINGS CALCULATOR
+            + FILTERABLE SELF-EMPLOYMENT CATEGORIES
          ========================================================================= -->
-    <section id="business-ideas" class="portal-card p-5 sm:p-7 space-y-4">
-      <div>
-        <h2 class="font-extrabold text-lg sm:text-xl" style="color: var(--heading-brand);">
-          🏪 किन-किन स्वरोजगार / कामों के लिए आवेदन किया जा सकता है?
-        </h2>
-        <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
-          उदाहरण के तौर पर ग्रामीण व शहरी क्षेत्रों की महिलाएं नीचे दिए गए किसी भी छोटे या मध्यम स्वरोजगार का चयन कर सकती हैं:
-        </p>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm font-semibold">
-        <div class="soft-box rounded-xl p-3.5">🧵 सिलाई, बुनाई व बुटीक</div>
-        <div class="soft-box rounded-xl p-3.5">💄 ब्यूटी पार्लर व कॉस्मेटिक</div>
-        <div class="soft-box rounded-xl p-3.5">🛒 किराना / जनरल स्टोर</div>
-        <div class="soft-box rounded-xl p-3.5">🥛 डेयरी व पशुपालन</div>
-        <div class="soft-box rounded-xl p-3.5">🍲 अचार, पापड़ व टिफिन सेवा</div>
-        <div class="soft-box rounded-xl p-3.5">🎨 हस्तशिल्प, चूड़ी व अगरबत्ती</div>
-        <div class="soft-box rounded-xl p-3.5">💻 जनसेवा, स्टेशनरी व फोटोकॉपी</div>
-        <div class="soft-box rounded-xl p-3.5">🌿 सब्जी, फल व खाद्य प्रसंस्करण</div>
-      </div>
-    </section>
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
 
-    <!-- =========================================================================
-         8. UPGRADED 0% INTEREST BUSINESS LOAN CALCULATOR (With 12% Bank Savings!)
-         ========================================================================= -->
-    <section id="emi-calc" class="portal-card p-5 sm:p-7">
-      <div class="border-b pb-4 mb-5" style="border-color: var(--border-soft);">
-        <h2 class="font-extrabold text-lg sm:text-xl" style="color: var(--heading-brand);">
-          🧮 0% ब्याज व्यवसाय लोन EMI व ब्याज बचत कैलकुलेटर (₹50K – ₹10 लाख)
-        </h2>
-        <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
-          जानें 0% ब्याज लोन पर मासिक किस्त कितनी बनेगी और सामान्य 12% बैंक लोन के मुकाबले आपकी कितनी बचत होगी:
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <!-- Quick Amount Chips -->
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-loan="100000" class="loan-chip soft-box px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer hover:border-orange-500">₹1 लाख</button>
-            <button type="button" data-loan="300000" class="loan-chip soft-box px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer hover:border-orange-500">₹3 लाख</button>
-            <button type="button" data-loan="500000" class="loan-chip btn-bhagwa px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">₹5 लाख (Stage 1)</button>
-            <button type="button" data-loan="1000000" class="loan-chip soft-box px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer hover:border-orange-500">₹10 लाख (Stage 2)</button>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-sm font-bold mb-1.5">
-              <label for="loanAmountRange" style="color: var(--text-sub);">लोन की राशि (Loan Amount)</label>
-              <span id="loanAmountLabel" style="color: var(--heading-brand);">₹5,00,000</span>
-            </div>
-            <input id="loanAmountRange" type="range" min="50000" max="1000000" step="50000" value="500000" class="w-full" />
-            <div class="flex justify-between text-[11px] mt-1" style="color: var(--text-muted);">
-              <span>₹50,000</span><span>₹5 लाख</span><span>₹10 लाख</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-sm font-bold mb-1.5">
-              <label for="loanYearsRange" style="color: var(--text-sub);">चुकाने की अवधि (Tenure)</label>
-              <span id="loanYearsLabel" style="color: var(--heading-brand);">3 साल (36 महीने)</span>
-            </div>
-            <input id="loanYearsRange" type="range" min="1" max="7" step="1" value="3" class="w-full" />
-            <div class="flex justify-between text-[11px] mt-1" style="color: var(--text-muted);">
-              <span>1 साल</span><span>3 साल</span><span>5 साल</span><span>7 साल</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bhagwa-hero-bg text-white rounded-2xl p-5 text-center space-y-2.5 shadow-lg">
-          <div class="text-xs uppercase tracking-wider text-orange-200 font-bold">अनुमानित मासिक किस्त (0% ब्याज)</div>
-          <div id="emiValue" class="text-3xl sm:text-4xl font-black text-amber-300">₹13,889 / माह</div>
-          <div class="bg-black/25 rounded-xl px-3.5 py-2.5 text-xs border border-white/15">
-            <div class="text-orange-100">सामान्य 12% बैंक लोन के मुकाबले अनुमानित ब्याज बचत:</div>
-            <div id="interestSavedVal" class="text-base sm:text-lg font-extrabold text-emerald-300 mt-0.5">₹97,858 बचत 🎉</div>
-          </div>
-          <div class="pt-1 flex justify-between text-xs text-orange-100">
-            <span>योजना ब्याज: <strong class="text-emerald-300">₹0 (0%)</strong></span>
-            <span id="totalPayableLabel">कुल मूलधन: ₹5,00,000</span>
-          </div>
-          <p class="text-[10.5px] text-orange-200/85">
-            *अनुमानित गणना। वास्तविक लोन स्वीकृति व अवधि संबंधित बैंक के नियमों के अनुसार तय होगी।
+      <!-- Left 7 Cols: Upgraded 0% Loan EMI + 12% Bank Savings Calculator -->
+      <div id="emi-calc" class="xl:col-span-7 portal-card p-5 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="border-b pb-4" style="border-color: var(--border-soft);">
+          <h2 class="font-extrabold text-lg sm:text-xl" style="color: var(--heading-brand);">
+            🧮 0% ब्याज व्यवसाय लोन EMI व ब्याज बचत कैलकुलेटर (₹50K – ₹10 लाख)
+          </h2>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
+            जानें 0% ब्याज लोन पर मासिक किस्त कितनी बनेगी और सामान्य 12% बैंक लोन के मुकाबले आपकी कुल कितनी बचत होगी:
           </p>
         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-5">
+            <!-- Quick Stage Chips -->
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-loan="100000" class="loan-chip soft-box px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">₹1 लाख</button>
+              <button type="button" data-loan="300000" class="loan-chip soft-box px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">₹3 लाख</button>
+              <button type="button" data-loan="500000" class="loan-chip btn-bhagwa px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">₹5 लाख (Stage 1)</button>
+              <button type="button" data-loan="1000000" class="loan-chip soft-box px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">₹10 लाख (Stage 2)</button>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1.5">
+                <label for="loanAmountRange" style="color: var(--text-sub);">लोन की राशि (Loan Amount)</label>
+                <span id="loanAmountLabel" class="font-mono" style="color: var(--heading-brand);">₹5,00,000</span>
+              </div>
+              <input id="loanAmountRange" type="range" min="50000" max="1000000" step="50000" value="500000" class="w-full" />
+              <div class="flex justify-between text-[11px] mt-1 font-mono" style="color: var(--text-muted);">
+                <span>₹50K</span><span>₹5 लाख</span><span>₹10 लाख</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1.5">
+                <label for="loanYearsRange" style="color: var(--text-sub);">चुकाने की अवधि (Tenure)</label>
+                <span id="loanYearsLabel" class="font-mono" style="color: var(--heading-brand);">3 साल (36 महीने)</span>
+              </div>
+              <input id="loanYearsRange" type="range" min="1" max="7" step="1" value="3" class="w-full" />
+              <div class="flex justify-between text-[11px] mt-1" style="color: var(--text-muted);">
+                <span>1 साल</span><span>3 साल</span><span>5 साल</span><span>7 साल</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 bhagwa-hero-bg text-white rounded-2xl p-5 text-center space-y-3 shadow-lg">
+            <div class="text-[11px] uppercase tracking-wider text-orange-200 font-bold">अनुमानित मासिक किस्त (0% ब्याज)</div>
+            <div id="emiValue" class="font-mono text-2xl sm:text-3xl font-black text-amber-300">₹13,889 / माह</div>
+
+            <div class="bg-black/25 rounded-xl px-3.5 py-2.5 text-xs border border-white/15 space-y-1">
+              <div class="text-orange-100 text-[11px]">सामान्य 12% बैंक लोन पर बचत:</div>
+              <div id="interestSavedVal" class="font-mono text-base sm:text-lg font-extrabold text-emerald-300">₹97,858 बचत 🎉</div>
+              <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                <div id="savingsRatioBar" class="h-full bg-emerald-400 transition-all duration-200" style="width: 19%;"></div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex justify-between text-xs text-orange-100">
+              <span>ब्याज: <strong class="text-emerald-300">₹0 (0%)</strong></span>
+              <span id="totalPayableLabel">कुल: ₹5,00,000</span>
+            </div>
+            <p class="text-[10.5px] text-orange-200/85">
+              *अनुमानित गणना। वास्तविक स्वीकृति व अवधि बैंक नियमों के अधीन होगी।
+            </p>
+          </div>
+        </div>
       </div>
+
+      <!-- Right 5 Cols: Filterable Eligible Self-Employment Ideas -->
+      <div id="business-ideas" class="xl:col-span-5 portal-card p-5 sm:p-7 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-extrabold text-lg" style="color: var(--heading-brand);">🏪 प्रमुख स्वरोजगार श्रेणियाँ</h2>
+            <div class="flex gap-1.5" id="bizFilterGroup">
+              <button type="button" data-biz="all" class="biz-chip active">सभी</button>
+              <button type="button" data-biz="rural" class="biz-chip">ग्रामीण</button>
+              <button type="button" data-biz="urban" class="biz-chip">शहरी</button>
+            </div>
+          </div>
+          <p class="text-xs" style="color: var(--text-muted);">
+            आवेदन करते समय महिलाएं नीचे दिए गए किसी भी लघु या मध्यम स्वरोजगार का चयन कर सकती हैं:
+          </p>
+
+          <div id="bizGrid" class="grid grid-cols-2 gap-2.5 text-xs sm:text-[13px] font-semibold">
+            <div data-biz-cat="rural urban" class="soft-box rounded-xl p-3">🧵 सिलाई, बुनाई व बुटीक</div>
+            <div data-biz-cat="urban" class="soft-box rounded-xl p-3">💄 ब्यूटी पार्लर व कॉस्मेटिक</div>
+            <div data-biz-cat="rural urban" class="soft-box rounded-xl p-3">🛒 किराना / जनरल स्टोर</div>
+            <div data-biz-cat="rural" class="soft-box rounded-xl p-3">🥛 डेयरी व पशुपालन</div>
+            <div data-biz-cat="rural urban" class="soft-box rounded-xl p-3">🍲 अचार, पापड़ व टिफिन सेवा</div>
+            <div data-biz-cat="rural urban" class="soft-box rounded-xl p-3">🎨 हस्तशिल्प, चूड़ी व अगरबत्ती</div>
+            <div data-biz-cat="urban" class="soft-box rounded-xl p-3">💻 जनसेवा, स्टेशनरी व फोटोकॉपी</div>
+            <div data-biz-cat="rural" class="soft-box rounded-xl p-3">🌿 सब्जी, फल व खाद्य प्रसंस्करण</div>
+            <div data-biz-cat="urban" class="soft-box rounded-xl p-3">🧁 बेकरी, केक व होम किचन</div>
+            <div data-biz-cat="rural" class="soft-box rounded-xl p-3">🌱 मशरूम व फूल की खेती</div>
+          </div>
+        </div>
+
+        <div class="soft-box rounded-xl p-3 text-[11.5px]" style="color: var(--text-muted);">
+          💡 <strong>टिप:</strong> अपने नज़दीकी व्यवसाय प्रशिक्षण या बैंक शाखा में 0% ब्याज लोन प्रोजेक्ट रिपोर्ट की जानकारी ज़रूर लें।
+        </div>
+      </div>
+
     </section>
 
-    <!-- WCAG-SAFE 0PX-TO-AUTO DEFERRED SPONSOR SLOT (Zero Empty Box Until Filled) -->
+    <!-- WCAG-SAFE 0PX-TO-AUTO DEFERRED SPONSOR SLOT (Invisible Until AdSense Fills) -->
     <div
       id="yojanaSponsorMid"
       data-sponsor-slot
@@ -989,109 +1164,126 @@
     </div>
 
     <!-- =========================================================================
-         9. 7-QUESTION COMPREHENSIVE FAQ ACCORDION (Synced 1:1 with FAQPage Schema)
+         7. 7-QUESTION COMPREHENSIVE FAQ ACCORDION + BOTTOM REDIRECT CALLOUT
          ========================================================================= -->
-    <section id="faq" class="portal-card p-5 sm:p-7 space-y-4">
-      <h2 class="font-extrabold text-lg sm:text-xl" style="color: var(--heading-brand);">
-        ❓ अक्सर पूछे जाने वाले सवाल (FAQ)
-      </h2>
+    <section id="faq" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      <div class="xl:col-span-8 portal-card p-5 sm:p-7 space-y-4">
+        <h2 class="font-extrabold text-lg sm:text-xl" style="color: var(--heading-brand);">
+          ❓ अक्सर पूछे जाने वाले सवाल (FAQ)
+        </h2>
 
-      <div class="space-y-2.5 text-sm">
-        <details class="soft-box rounded-xl p-4" open>
-          <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
-            <span>1. CM Kamal Yojana UP की असली आधिकारिक वेबसाइट कौन सी है?</span>
-            <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
-          </summary>
-          <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
-            उत्तर प्रदेश सरकार द्वारा लॉन्च की गई एकमात्र आधिकारिक वेबसाइट <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="font-extrabold underline" style="color: var(--accent);">https://cmkamal.up.gov.in/</a> है। किसी भी संदिग्ध वेबसाइट पर आधार या OTP न डालें।
-          </p>
-        </details>
+        <div class="space-y-2.5 text-sm">
+          <details class="soft-box rounded-xl p-4" open>
+            <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
+              <span>1. CM Kamal Yojana UP की असली आधिकारिक वेबसाइट कौन सी है?</span>
+              <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
+            </summary>
+            <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
+              उत्तर प्रदेश सरकार द्वारा लॉन्च की गई एकमात्र आधिकारिक वेबसाइट <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="font-extrabold underline" style="color: var(--accent);">https://cmkamal.up.gov.in/</a> है। किसी भी संदिग्ध वेबसाइट पर आधार या OTP न डालें।
+            </p>
+          </details>
 
-        <details class="soft-box rounded-xl p-4">
-          <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
-            <span>2. ₹20,000 की आर्थिक सहायता कैसे और कब मिलेगी?</span>
-            <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
-          </summary>
-          <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
-            सत्यापन के बाद पहली किस्त <strong>₹10,000</strong> सीधे आधार-लिंक्ड DBT बैंक खाते में भेजी जाती है। इसके बाद व्यवसाय चयन, प्रशिक्षण व बैंक लोन स्वीकृत होने पर दूसरी किस्त <strong>₹10,000</strong> दी जाती है। यह अनुदान राशि वापस नहीं करनी होती।
-          </p>
-        </details>
+          <details class="soft-box rounded-xl p-4">
+            <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
+              <span>2. ₹20,000 की आर्थिक सहायता कैसे और कब मिलेगी?</span>
+              <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
+            </summary>
+            <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
+              सत्यापन के बाद पहली किस्त <strong>₹10,000</strong> सीधे आधार-लिंक्ड DBT बैंक खाते में भेजी जाती है। इसके बाद व्यवसाय चयन, प्रशिक्षण व बैंक लोन स्वीकृत होने पर दूसरी किस्त <strong>₹10,000</strong> दी जाती है। यह अनुदान राशि वापस नहीं करनी होती।
+            </p>
+          </details>
 
-        <details class="soft-box rounded-xl p-4">
-          <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
-            <span>3. क्या ₹5 लाख या ₹10 लाख का लोन लेना अनिवार्य है?</span>
-            <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
-          </summary>
-          <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
-            नहीं, बैंक लोन पूरी तरह <strong>वैकल्पिक (Optional)</strong> है। जो महिलाएं अपना व्यवसाय बढ़ाना चाहती हैं, वे पहले चरण में ₹5 लाख तक और उसे समय पर चुकाने पर ₹10 लाख तक का ब्याज-मुक्त लोन ले सकती हैं।
-          </p>
-        </details>
+          <details class="soft-box rounded-xl p-4">
+            <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
+              <span>3. क्या ₹5 लाख या ₹10 लाख का लोन लेना अनिवार्य है?</span>
+              <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
+            </summary>
+            <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
+              नहीं, बैंक लोन पूरी तरह <strong>वैकल्पिक (Optional)</strong> है। जो महिलाएं अपना व्यवसाय बढ़ाना चाहती हैं, वे पहले चरण में ₹5 लाख तक और उसे समय पर चुकाने पर ₹10 लाख तक का ब्याज-मुक्त लोन ले सकती हैं।
+            </p>
+          </details>
 
-        <details class="soft-box rounded-xl p-4">
-          <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
-            <span>4. क्या एक परिवार से एक से अधिक महिलाएं आवेदन कर सकती हैं?</span>
-            <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
-          </summary>
-          <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
-            नहीं, योजना की पात्रता शर्तों के अनुसार एक परिवार (पति, पत्नी व नाबालिग बच्चे) से केवल <strong>एक ही पात्र महिला</strong> को लाभ मिलेगा।
-          </p>
-        </details>
+          <details class="soft-box rounded-xl p-4">
+            <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
+              <span>4. क्या एक परिवार से एक से अधिक महिलाएं आवेदन कर सकती हैं?</span>
+              <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
+            </summary>
+            <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
+              नहीं, योजना की पात्रता शर्तों के अनुसार एक परिवार (पति, पत्नी व नाबालिग बच्चे) से केवल <strong>एक ही पात्र महिला</strong> को लाभ मिलेगा।
+            </p>
+          </details>
 
-        <details class="soft-box rounded-xl p-4">
-          <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
-            <span>5. बैंक खाता आधार/DBT से लिंक है या नहीं, कैसे चेक करें?</span>
-            <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
-          </summary>
-          <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
-            अपनी बैंक शाखा में जाकर <strong>NPCI Aadhaar Seeding</strong> कन्फर्म करें या UIDAI के आधिकारिक <a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="underline font-bold" style="color: var(--accent);">myAadhaar पोर्टल</a> पर Bank Seeding Status जांचें।
-          </p>
-        </details>
+          <details class="soft-box rounded-xl p-4">
+            <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
+              <span>5. बैंक खाता आधार/DBT से लिंक है या नहीं, कैसे चेक करें?</span>
+              <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
+            </summary>
+            <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
+              अपनी बैंक शाखा में जाकर <strong>NPCI Aadhaar Seeding</strong> कन्फर्म करें या UIDAI के आधिकारिक <a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="underline font-bold" style="color: var(--accent);">myAadhaar पोर्टल</a> पर Bank Seeding Status जांचें।
+            </p>
+          </details>
 
-        <details class="soft-box rounded-xl p-4">
-          <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
-            <span>6. अगर मेरे पास Voter ID नहीं है, तो क्या आवेदन हो सकता है?</span>
-            <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
-          </summary>
-          <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
-            हाँ, यदि आपने मतदाता सूची में नाम जुड़वाने के लिए आवेदन किया है, तो आप 22-अंकों की <strong>Form-6 रसीद संख्या</strong> के माध्यम से आधिकारिक पोर्टल पर पंजीकरण की प्रक्रिया शुरू कर सकती हैं।
-          </p>
-        </details>
+          <details class="soft-box rounded-xl p-4">
+            <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
+              <span>6. अगर मेरे पास Voter ID नहीं है, तो क्या आवेदन हो सकता है?</span>
+              <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
+            </summary>
+            <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
+              हाँ, यदि आपने मतदाता सूची में नाम जुड़वाने के लिए आवेदन किया है, तो आप 22-अंकों की <strong>Form-6 रसीद संख्या</strong> के माध्यम से आधिकारिक पोर्टल पर पंजीकरण की प्रक्रिया शुरू कर सकती हैं।
+            </p>
+          </details>
 
-        <details class="soft-box rounded-xl p-4">
-          <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
-            <span>7. क्या ऑनलाइन आवेदन के लिए कोई शुल्क देना होगा?</span>
-            <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
-          </summary>
-          <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
-            नहीं, आवेदन पूरी तरह <strong>₹0 निशुल्क</strong> है। किसी भी व्यक्ति को पैसे या OTP साझा न करें।
+          <details class="soft-box rounded-xl p-4">
+            <summary class="font-bold cursor-pointer flex items-center justify-between gap-3 list-none" style="color: var(--heading-brand);">
+              <span>7. क्या ऑनलाइन आवेदन के लिए कोई शुल्क देना होगा?</span>
+              <span class="faq-arrow text-xs font-extrabold" style="color: var(--accent);">▾</span>
+            </summary>
+            <p class="mt-2.5 pt-2.5 border-t leading-relaxed" style="border-color: var(--border-soft); color: var(--text-sub);">
+              नहीं, आवेदन पूरी तरह <strong>₹0 निशुल्क</strong> है। किसी भी व्यक्ति को पैसे या OTP साझा न करें।
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Right 4 Cols: Official Redirect Card + Velqur Free Utility Cross-Links -->
+      <div class="xl:col-span-4 space-y-5">
+        <div class="bhagwa-hero-bg text-white rounded-3xl p-6 sm:p-7 text-center space-y-3.5 shadow-xl">
+          <div class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-[11px] font-bold">
+            <span>✓ आधिकारिक .up.gov.in लिंक</span>
+          </div>
+          <h2 class="text-xl font-black leading-snug">आधिकारिक सरकारी पोर्टल पर ऑनलाइन आवेदन करें</h2>
+          <p class="text-xs sm:text-sm text-orange-100 leading-relaxed">
+            क्लिक करते ही आप सीधे उत्तर प्रदेश सरकार की वेबसाइट <strong>https://cmkamal.up.gov.in/</strong> पर पहुँच जाएंगे।
           </p>
-        </details>
+          <div class="pt-1 flex flex-col gap-2.5">
+            <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-official-redirect w-full py-3.5 text-sm inline-flex items-center justify-center gap-2">
+              <span>cmkamal.up.gov.in खोलें ↗</span>
+            </a>
+            <button id="waShareBottomBtn" type="button" class="btn-wa w-full py-3 text-sm inline-flex items-center justify-center gap-2">
+              <span>परिवार / ग्रुप में शेयर करें</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="portal-card p-5 space-y-3">
+          <div class="font-mono text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--accent);">Velqur Free Citizen Tools</div>
+          <div class="space-y-2 text-xs font-bold">
+            <a href="https://tools.velqur.in/compress-pdf-photo" class="block p-3 rounded-xl soft-box hover:border-orange-500 transition" style="color: var(--heading-brand);">📷 फॉर्म फोटो (20–50 KB) व PDF छोटा करें ↗</a>
+            <a href="https://tools.velqur.in/qr-studio" class="block p-3 rounded-xl soft-box hover:border-orange-500 transition" style="color: var(--heading-brand);">📲 दुकान के लिए फ्री UPI QR Standee बनाएं ↗</a>
+            <a href="https://tools.velqur.in/" class="block p-3 rounded-xl soft-box hover:border-orange-500 transition" style="color: var(--heading-brand);">🧰 सभी 9 फ्री वेब टूल्स देखें (tools.velqur.in) ↗</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Bottom Official Redirect Callout -->
-    <section class="bhagwa-hero-bg text-white rounded-2xl p-6 sm:p-8 text-center space-y-3 shadow-lg">
-      <h2 class="text-xl sm:text-2xl font-black">आधिकारिक सरकारी पोर्टल पर ऑनलाइन आवेदन करें</h2>
-      <p class="text-xs sm:text-sm text-orange-100 max-w-xl mx-auto">
-        नीचे दिए गए बटन पर क्लिक करते ही आप सीधे उत्तर प्रदेश सरकार की आधिकारिक वेबसाइट <strong>https://cmkamal.up.gov.in/</strong> के होमपेज पर पहुँच जाएंगे।
-      </p>
-      <div class="pt-1 flex flex-wrap justify-center gap-3">
-        <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-official-redirect px-7 py-3.5 text-sm sm:text-base inline-flex items-center justify-center gap-2">
-          <span>cmkamal.up.gov.in खोलें ↗</span>
-        </a>
-        <button id="waShareBottomBtn" type="button" class="btn-wa px-6 py-3.5 text-sm inline-flex items-center justify-center gap-2">
-          <span>परिवार / ग्रुप में शेयर करें</span>
-        </button>
-      </div>
-    </section>
   </main>
 
   <!-- =========================================================================
-       10. FOOTER WITH COMPLETE LEGAL DISCLAIMER & VELQUR ECOSYSTEM LINKS
+       8. FULL-WIDTH FOOTER WITH COMPLETE LEGAL DISCLAIMER & VELQUR BRANDING
        ========================================================================= -->
-  <footer class="bg-[#431407] text-orange-100 mt-10 border-t-4 border-bhagwaBright">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-4 text-xs sm:text-[13px]">
-      <div class="bg-white/10 border border-orange-300/25 rounded-xl p-4 sm:p-5 leading-relaxed text-orange-50 space-y-1.5">
+  <footer class="bg-[#3D1206] text-orange-100 mt-10 border-t-4 border-bhagwaBright w-full">
+    <div class="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-8 space-y-5 text-xs sm:text-[13px]">
+      <div class="bg-white/10 border border-orange-300/25 rounded-2xl p-4 sm:p-5 leading-relaxed text-orange-50 space-y-1.5">
         <div class="font-extrabold text-amber-300 text-sm">ℹ️ अस्वीकरण (Legal Disclaimer)</div>
         <p>
           यह वेबसाइट उत्तर प्रदेश सरकार या किसी भी सरकारी विभाग का आधिकारिक पोर्टल <strong>नहीं</strong> है। यह केवल <a href="https://velqur.in/" class="underline font-bold text-white">Velqur</a> द्वारा प्रकाशित एक स्वतंत्र जन-सूचना एवं गाइड पेज है जो पाठकों को योजना की सही जानकारी और सीधे आधिकारिक सरकारी वेबसाइट
@@ -1104,6 +1296,7 @@
         <p>© 2026 Independent Scheme Information Guide · Published by <a href="https://velqur.in/" class="text-white hover:underline font-bold">Velqur</a></p>
         <div class="flex flex-wrap items-center justify-center gap-4">
           <a href="https://tools.velqur.in/" class="hover:text-white transition">Free Web Tools</a>
+          <a href="https://haalchaal.velqur.in/" class="hover:text-white transition">Haal Chaal App</a>
           <a href="https://velqur.in/privacy.html" class="hover:text-white transition">Privacy Policy</a>
           <a href="https://velqur.in/terms.html" class="hover:text-white transition">Terms</a>
           <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 font-bold hover:underline">Official Portal ↗</a>
@@ -1113,7 +1306,7 @@
   </footer>
 
   <!-- =========================================================================
-       11. STICKY MOBILE BOTTOM ACTION BAR
+       9. STICKY MOBILE BOTTOM ACTION BAR
        ========================================================================= -->
   <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 border-t-2 border-bhagwa px-3 py-2.5 shadow-[0_-4px_20px_rgba(124,45,18,0.18)] flex items-center gap-2" style="background: var(--bg-card);">
     <a href="https://cmkamal.up.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-official-redirect flex-1 py-2.5 px-3 text-xs text-center inline-flex items-center justify-center gap-1.5">
@@ -1125,7 +1318,7 @@
   </div>
 
   <!-- =========================================================================
-       12. INTERACTIVITY (6-Point Eligibility, Checklist, 0% EMI Savings, Deferred Ads)
+       10. INTERACTIVITY (6-Point Eligibility, Checklist, 0% EMI Savings, Deferred Ads)
        ========================================================================= -->
   <script>
     (function () {
@@ -1164,7 +1357,7 @@
           const el = document.getElementById(a.dataset.scrollTarget);
           if (!el) return;
           e.preventDefault();
-          window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 76), behavior: 'smooth' });
+          window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 78), behavior: 'smooth' });
           setDrawer(false);
         });
       });
@@ -1182,6 +1375,7 @@
       function applyTheme(t) {
         const dark = t === 'dark';
         htmlEl.setAttribute('data-theme', dark ? 'dark' : 'light');
+        htmlEl.classList.toggle('dark', dark);
         document.getElementById('themeIcon').innerHTML = dark ? SUN_SVG : MOON_SVG;
         try { localStorage.setItem('cm_kamal_theme', dark ? 'dark' : 'light'); } catch (_) {}
       }
@@ -1240,17 +1434,17 @@
 
         resBox.classList.remove('hidden');
         if (hardErrors.length === 0) {
-          resBox.className = 'rounded-xl p-4 border bg-emerald-50 dark:bg-emerald-950/35 border-emerald-300 dark:border-emerald-500/40 text-emerald-950 dark:text-emerald-100 text-sm space-y-2.5';
+          resBox.className = 'rounded-xl p-4 border bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-500/40 text-emerald-950 dark:text-emerald-100 text-sm space-y-2.5';
           resBox.innerHTML = `
             <div class="font-extrabold text-emerald-800 dark:text-emerald-300">✅ बधाई हो! प्रारंभिक जाँच के अनुसार आप CM Kamal Yojana UP के लिए पात्र हैं।</div>
-            ${softWarnings.length ? `<ul class="text-xs sm:text-sm space-y-1 text-amber-800 dark:text-amber-300 bg-amber-100/70 dark:bg-amber-900/30 p-3 rounded-lg"><li><strong>आवेदन से पहले यह ज़रूर पूरा करें:</strong></li>${softWarnings.map((w) => `<li>• ${w}</li>`).join('')}</ul>` : '<p class="text-xs sm:text-sm">आपकी सभी 6 शर्तें पूरी हैं — अब सीधे आधिकारिक पोर्टल पर निशुल्क ऑनलाइन आवेदन करें।</p>'}
+            ${softWarnings.length ? `<ul class="text-xs sm:text-sm space-y-1 text-amber-900 dark:text-amber-300 bg-amber-100/70 dark:bg-amber-900/30 p-3 rounded-lg"><li><strong>आवेदन से पहले यह ज़रूर पूरा करें:</strong></li>${softWarnings.map((w) => `<li>• ${w}</li>`).join('')}</ul>` : '<p class="text-xs sm:text-sm">आपकी सभी 6 शर्तें पूरी हैं — अब सीधे आधिकारिक पोर्टल पर निशुल्क ऑनलाइन आवेदन करें।</p>'}
             <div class="pt-1">
               <a href="${OFFICIAL_PORTAL_URL}" target="_blank" rel="noopener noreferrer" class="btn-official-redirect inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm">
                 <span>cmkamal.up.gov.in पर आवेदन करें ↗</span>
               </a>
             </div>`;
         } else {
-          resBox.className = 'rounded-xl p-4 border bg-red-50 dark:bg-red-950/35 border-red-200 dark:border-red-500/40 text-red-950 dark:text-red-100 text-sm space-y-2';
+          resBox.className = 'rounded-xl p-4 border bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-500/40 text-red-950 dark:text-red-100 text-sm space-y-2';
           resBox.innerHTML = `
             <div class="font-extrabold text-red-700 dark:text-red-300">✕ प्रारंभिक जाँच में ये मुख्य शर्तें पूरी नहीं हो रही हैं:</div>
             <ul class="space-y-1 text-xs sm:text-sm">${hardErrors.map((r) => `<li>• ${r}</li>`).join('')}</ul>
@@ -1269,7 +1463,19 @@
       }
       docInputs.forEach((cb) => cb.addEventListener('change', updateDocProgress));
 
-      /* 6. Live 0% Interest Loan EMI & 12% Bank Savings Calculator */
+      /* 6. Filterable Business Categories (All / Rural / Urban) */
+      document.querySelectorAll('#bizFilterGroup .biz-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.biz;
+          document.querySelectorAll('#bizFilterGroup .biz-chip').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('#bizGrid [data-biz-cat]').forEach((item) => {
+            const show = f === 'all' || item.dataset.bizCat.includes(f);
+            item.style.display = show ? '' : 'none';
+          });
+        });
+      });
+
+      /* 7. Live 0% Interest Loan EMI & 12% Bank Savings Calculator */
       const amountRange = document.getElementById('loanAmountRange');
       const yearsRange = document.getElementById('loanYearsRange');
       const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
@@ -1280,16 +1486,17 @@
         const n = yrs * 12;
         const zeroEmi = p / n;
 
-        // Standard 12% p.a. business loan comparison for real savings clarity
         const r = 0.12 / 12;
         const bankEmi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
         const saved = Math.max(0, Math.round(bankEmi * n - p));
+        const ratioPct = Math.min(100, Math.round((saved / (p + saved)) * 100));
 
         document.getElementById('loanAmountLabel').textContent = inr.format(p);
         document.getElementById('loanYearsLabel').textContent = `${yrs} साल (${n} महीने)`;
         document.getElementById('emiValue').textContent = `${inr.format(Math.round(zeroEmi))} / माह`;
         document.getElementById('interestSavedVal').textContent = `${inr.format(saved)} बचत 🎉`;
-        document.getElementById('totalPayableLabel').textContent = `कुल मूलधन: ${inr.format(p)}`;
+        document.getElementById('savingsRatioBar').style.width = `${ratioPct}%`;
+        document.getElementById('totalPayableLabel').textContent = `कुल: ${inr.format(p)}`;
 
         document.querySelectorAll('.loan-chip').forEach((b) => {
           const on = Number(b.dataset.loan) === p;
@@ -1306,7 +1513,7 @@
       yearsRange?.addEventListener('input', updateEmi);
       updateEmi();
 
-      /* 7. Deferred AdSense (0ms Blocking, WCAG-Safe 0px-to-Auto Slot) */
+      /* 8. Deferred AdSense (0ms Blocking, WCAG-Safe 0px-to-Auto Slot) */
       const sponsorSlots = Array.from(document.querySelectorAll('[data-sponsor-slot]'));
       if (sponsorSlots.length && !isCrawler) {
         const inspect = (slot) => {
