@@ -2113,7 +2113,8 @@
 
       /* 11. DEFERRED ADSENSE + WCAG-SAFE 0PX-TO-AUTO MULTI-SLOT ENGINE */
       const sponsorSlots = Array.from(document.querySelectorAll('[data-sponsor-slot]'));
-      if (sponsorSlots.length && !isCrawler) {
+      const isVelqurHost = /(^|\.)velqur\.in$/i.test(window.location.hostname || '');
+      if (sponsorSlots.length && !isCrawler && isVelqurHost) {
         const inspectSlot = (slot) => {
           const adIns = slot.querySelector('ins.adsbygoogle');
           if (!adIns) return;
@@ -2166,8 +2167,8 @@
       /* 12. INTERACTIVE SILVER-SAPPHIRE CONSTELLATION CANVAS */
       const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const canvas = document.getElementById('ambientCanvas');
-      if (canvas && !prefersReduced && !isCrawler) {
-        const ctx = canvas.getContext('2d');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      if (canvas && ctx && !prefersReduced && !isCrawler) {
         let width = 0, height = 0, nodes = [], rafId = null;
         const pointer = { x: -9999, y: -9999 };
 
