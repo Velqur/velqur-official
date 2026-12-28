@@ -725,11 +725,13 @@
       .vq-stroke, .vq-fill, .vq-core, .vq-shine-bar { animation: none !important; }
       .vq-stroke { stroke-dashoffset: 0 !important; stroke-opacity: 0 !important; }
       .vq-fill, .vq-core { opacity: 1 !important; }
+      .vq-shine-bar { opacity: 0 !important; }
       .reveal { opacity: 1; transform: none; }
     }
     .is-crawler .reveal { opacity: 1 !important; transform: none !important; }
     .is-crawler .vq-stroke { animation: none !important; stroke-dashoffset: 0 !important; stroke-opacity: 0 !important; }
     .is-crawler .vq-fill, .is-crawler .vq-core { animation: none !important; opacity: 1 !important; }
+    .is-crawler .vq-shine-bar { animation: none !important; opacity: 0 !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-blue-400 selection:text-slate-950">
@@ -963,7 +965,6 @@
 
     <!-- =========================================================================
          4. CENTERPIECE: FOUNDER SPOTLIGHT — ANKIT SHRIVASTAV
-            Elevated Personality, Kinetic Presence & Invitation to Connect
          ========================================================================= -->
     <section id="founder" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 xl:px-12">
       <div class="w-full max-w-[1720px] mx-auto">
@@ -1028,7 +1029,7 @@
                 </div>
               </div>
 
-              <!-- RIGHT 7 COLS: Authentic Builder Personality & Why People Meet Ankit -->
+              <!-- RIGHT 7 COLS: Authentic Builder Personality -->
               <div class="lg:col-span-7 space-y-6">
                 <div class="font-mono text-[11px] font-bold uppercase tracking-[0.22em]" style="color: var(--accent-ice);">
                   01 // The Person Behind Velqur
@@ -1078,7 +1079,7 @@
     </section>
 
     <!-- =========================================================================
-         5. STUDIO ETHOS — 3 SHARP CONVICTIONS (Tight & High-Signal)
+         5. STUDIO ETHOS — 3 SHARP CONVICTIONS
          ========================================================================= -->
     <section id="ethos" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-10 xl:px-12 border-t" style="border-color: var(--glass-border);">
       <div class="w-full max-w-[1720px] mx-auto">
@@ -1126,7 +1127,7 @@
     </section>
 
     <!-- =========================================================================
-         6. SELECTED WORK — SOLID, CONCISE & INTRIGUING (Leaves Room to Talk!)
+         6. SELECTED WORK — LIVE ECOSYSTEM PILLARS
          ========================================================================= -->
     <section id="work" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-10 xl:px-12 border-t" style="border-color: var(--glass-border);">
       <div class="w-full max-w-[1720px] mx-auto">
@@ -1148,7 +1149,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Pillar 1: Haal Chaal (Concise & Solid) -->
+          <!-- Pillar 1: Haal Chaal -->
           <div class="lg:col-span-6 glass-card glass-spotlight p-7 sm:p-9 flex flex-col justify-between gap-6 reveal" style="--d:0;">
             <div class="relative z-10 space-y-4">
               <div class="flex items-center justify-between gap-3">
@@ -1200,7 +1201,7 @@
             </div>
           </div>
 
-          <!-- Pillar 2: Velqur Tools Hub (Concise & Solid) -->
+          <!-- Pillar 2: Velqur Tools Hub -->
           <div class="lg:col-span-6 glass-card glass-spotlight p-7 sm:p-9 flex flex-col justify-between gap-6 reveal" style="--d:1;">
             <div class="relative z-10 space-y-4">
               <div class="flex items-center justify-between gap-3">
@@ -1267,7 +1268,7 @@
     </section>
 
     <!-- =========================================================================
-         7. LET'S TALK / WHY MEET ANKIT + CONCISE FAQ
+         7. LET'S TALK / WHY MEET ANKIT + CONCISE FAQ (Synced 1:1 with JSON-LD)
          ========================================================================= -->
     <section id="connect" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-10 xl:px-12 border-t" style="border-color: var(--glass-border);">
       <div class="w-full max-w-[1720px] mx-auto grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
@@ -1327,7 +1328,7 @@
               <svg class="w-4 h-4 faq-chevron shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-ice);" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--glass-border); color: var(--text-secondary);">
-              We build <a href="https://haalchaal.velqur.in/" class="underline" style="color: var(--accent-ice);">Haal Chaal</a> (private Android messaging &amp; HD calling, available on PhonePe Appstore, Uptodown &amp; direct APK) and <a href="https://tools.velqur.in/" class="underline" style="color: var(--accent-ice);">Velqur Tools Hub</a> (<span class="js-tool-count">10</span> free client-side browser utilities).
+              Velqur was founded by <strong style="color: var(--text-primary);">Ankit Shrivastav</strong> in Unchahar, Raebareli, Uttar Pradesh, India as an independent software engineering studio building fast, privacy-first communication software and browser utilities.
             </p>
           </details>
 
@@ -1337,7 +1338,7 @@
               <svg class="w-4 h-4 faq-chevron shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-ice);" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--glass-border); color: var(--text-secondary);">
-              We build <a href="https://haalchaal.velqur.in/" class="underline" style="color: var(--accent-ice);">Haal Chaal</a> (private Android messaging &amp; HD calling, also available on Uptodown) and <a href="https://tools.velqur.in/" class="underline" style="color: var(--accent-ice);">Velqur Tools Hub</a> (7 free client-side browser utilities).
+              We build <a href="https://haalchaal.velqur.in/" class="underline" style="color: var(--accent-ice);">Haal Chaal</a> (private Android messaging &amp; HD calling, available on PhonePe Appstore, Uptodown &amp; direct signed APK) and <a href="https://tools.velqur.in/" class="underline" style="color: var(--accent-ice);">Velqur Tools Hub</a> (<span class="js-tool-count">10</span> free client-side browser utilities).
             </p>
           </details>
 
@@ -1567,8 +1568,26 @@
         revealEls.forEach((el) => el.classList.add('visible'));
       }
 
-      /* 7. LIGHTWEIGHT LIVE ECOSYSTEM SYNC (Release Tag + Tool Count) */
+      /* 7. LIGHTWEIGHT LIVE ECOSYSTEM SYNC (Tool Count + Latest Release Tag) */
       (async function syncLiveBadges() {
+        try {
+          const url = isCrawler
+            ? 'https://tools.velqur.in/tools-registry.json'
+            : `https://tools.velqur.in/tools-registry.json?v=${Date.now()}`;
+          const res = await fetch(url, isCrawler ? {} : { cache: 'no-store' });
+          if (res.ok) {
+            const reg = await res.json();
+            if (reg && Array.isArray(reg.tools) && reg.tools.length) {
+              const count = reg.tools.filter((t) => t && t.id && t.hidden !== true).length;
+              if (count > 0) {
+                const el = document.getElementById('liveShippedCount');
+                if (el) el.textContent = `${count}+1`;
+                document.querySelectorAll('.js-tool-count').forEach((n) => { n.textContent = String(count); });
+              }
+            }
+          }
+        } catch (_) {}
+
         if (isCrawler) return;
         try {
           const res = await fetch('https://api.github.com/repos/Velqur/haalchaal-apk/releases/latest', {
@@ -1579,21 +1598,6 @@
             const badge = document.getElementById('aboutHcBadge');
             if (rel && rel.tag_name && badge) {
               badge.textContent = `Flagship · ${rel.tag_name} Live`;
-            }
-          }
-        } catch (_) {}
-
-        try {
-          const res = await fetch(`https://tools.velqur.in/tools-registry.json?v=${Date.now()}`, { cache: 'no-store' });
-          if (res.ok) {
-            const reg = await res.json();
-            if (reg && Array.isArray(reg.tools) && reg.tools.length) {
-              const count = reg.tools.filter((t) => t && t.id && t.hidden !== true).length;
-              if (count > 0) {
-                const el = document.getElementById('liveShippedCount');
-                if (el) el.textContent = `${count}+1`;
-                document.querySelectorAll('.js-tool-count').forEach((n) => { n.textContent = String(count); });
-              }
             }
           }
         } catch (_) {}
